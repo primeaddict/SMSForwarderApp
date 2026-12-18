@@ -167,14 +167,18 @@
             <li><strong>SMS Forwarding:</strong> When you create forwarding rules, SMS messages matching those rules will be sent via your device's SMS service to the phone numbers you specify.</li>
             <li><strong>Your Control:</strong> You have complete control over which messages are forwarded, to which phone numbers, and when.</li>
             <li><strong>Direct Forwarding:</strong> Messages are forwarded directly through your mobile carrier to the phone numbers you configure. No intermediary services are used.</li>
+            <li><strong>SMS Only:</strong> Messages sent over RCS, iMessage, WhatsApp, or other internet-based messaging services are not SMS and cannot be received or forwarded by this app.</li>
         </ul>
 
         <h2>Permissions Explained</h2>
         <p>The app requires the following permissions to function:</p>
         <ul>
-            <li><strong>READ_SMS:</strong> To read incoming SMS messages for rule matching</li>
-            <li><strong>RECEIVE_SMS:</strong> To receive notifications of new SMS messages</li>
+            <li><strong>RECEIVE_SMS:</strong> To receive incoming SMS messages and their content for rule matching. The app does not read your SMS inbox or message history.</li>
             <li><strong>SEND_SMS:</strong> To forward SMS messages to phone numbers</li>
+            <li><strong>RECEIVE_BOOT_COMPLETED:</strong> To restart the optional background service after device reboot</li>
+            <li><strong>FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE:</strong> To keep the optional SMS monitoring service running reliably</li>
+            <li><strong>POST_NOTIFICATIONS:</strong> To show the foreground service notification and forwarding status notifications</li>
+            <li><strong>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS:</strong> To let you exempt the app from battery optimization for reliable background forwarding</li>
         </ul>
         <p>These permissions are used solely for the stated functionality. No data is collected or transmitted beyond what you explicitly configure.</p>
 
@@ -213,7 +217,7 @@
 
         <div class="footer">
             <p><strong>By using SMS Forwarder, you acknowledge that you have read, understood, and agree to these terms.</strong></p>
-            <p>Last updated: October 2025</p>
+            <p>Last updated: December 2026</p>
         </div>
     </div>
 </body>

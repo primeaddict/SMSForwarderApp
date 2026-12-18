@@ -12,10 +12,12 @@ object PermissionsHelper {
 
     /**
      * Required SMS permissions for the app to function.
+     *
+     * Incoming SMS content is delivered directly in the SMS_RECEIVED broadcast intent,
+     * so READ_SMS is not needed.
      */
     val REQUIRED_SMS_PERMISSIONS = arrayOf(
         Manifest.permission.RECEIVE_SMS,
-        Manifest.permission.READ_SMS,
         Manifest.permission.SEND_SMS
     )
 
@@ -40,5 +42,5 @@ object PermissionsHelper {
     /**
      * User-friendly explanation for why we need SMS permissions.
      */
-    const val PERMISSION_RATIONALE = "SMS Forwarder needs the following permissions to work:\n\n• READ_SMS: To read incoming SMS messages\n• RECEIVE_SMS: To receive SMS notifications\n• SEND_SMS: To forward messages via SMS\n\nYour messages are processed locally and only forwarded according to your rules. No data is sent to external servers."
+    const val PERMISSION_RATIONALE = "SMS Forwarder needs the following permissions to work:\n\n• RECEIVE_SMS: To receive incoming SMS messages\n• SEND_SMS: To forward messages via SMS\n\nYour messages are processed locally and only forwarded according to your rules. No data is sent to external servers."
 }

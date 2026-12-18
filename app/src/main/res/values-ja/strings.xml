@@ -26,7 +26,6 @@
     <!-- Permissions Dialog -->
     <string name="permissions_title">SMS権限が必要です</string>
     <string name="permissions_message">SMSメッセージを自動的に転送するには、このアプリに次の権限が必要です：</string>
-    <string name="permissions_read_sms">• READ_SMS：受信メッセージを読む</string>
     <string name="permissions_receive_sms">• RECEIVE_SMS：新しいメッセージを検出</string>
     <string name="permissions_send_sms">• SEND_SMS：SMS経由で転送</string>
     <string name="permissions_privacy_note">メッセージはローカルで処理され、ルールに従ってのみ転送されます。外部サーバーにデータは送信されません。</string>

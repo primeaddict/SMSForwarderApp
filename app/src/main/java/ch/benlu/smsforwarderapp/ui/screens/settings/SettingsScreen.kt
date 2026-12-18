@@ -26,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import ch.benlu.smsforwarderapp.BuildConfig
 import ch.benlu.smsforwarderapp.R
 import ch.benlu.smsforwarderapp.ui.ThemePreview
 import ch.benlu.smsforwarderapp.ui.theme.SMSForwarderAppTheme
@@ -143,8 +144,8 @@ fun SettingsScreen(
                 modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                InfoRow(label = stringResource(R.string.settings_version), value = stringResource(R.string.settings_version_value))
-                InfoRow(label = stringResource(R.string.settings_build), value = stringResource(R.string.settings_build_value))
+                InfoRow(label = stringResource(R.string.settings_version), value = BuildConfig.VERSION_NAME)
+                InfoRow(label = stringResource(R.string.settings_build), value = if (BuildConfig.DEBUG) "Debug" else "Release")
             }
         }
     }

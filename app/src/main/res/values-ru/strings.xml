@@ -26,7 +26,6 @@
     <!-- Permissions Dialog -->
     <string name="permissions_title">Требуются разрешения SMS</string>
     <string name="permissions_message">Для автоматической пересылки SMS-сообщений этому приложению требуются следующие разрешения:</string>
-    <string name="permissions_read_sms">• READ_SMS: Чтение входящих сообщений</string>
     <string name="permissions_receive_sms">• RECEIVE_SMS: Обнаружение новых сообщений</string>
     <string name="permissions_send_sms">• SEND_SMS: Пересылка через SMS</string>
     <string name="permissions_privacy_note">Ваши сообщения обрабатываются локально и пересылаются только в соответствии с вашими правилами. Данные не отправляются на внешние серверы.</string>

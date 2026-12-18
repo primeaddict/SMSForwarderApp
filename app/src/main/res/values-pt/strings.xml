@@ -26,7 +26,6 @@
     <!-- Permissions Dialog -->
     <string name="permissions_title">Permissões de SMS necessárias</string>
     <string name="permissions_message">Para encaminhar mensagens SMS automaticamente, este aplicativo precisa das seguintes permissões:</string>
-    <string name="permissions_read_sms">• READ_SMS: Ler mensagens recebidas</string>
     <string name="permissions_receive_sms">• RECEIVE_SMS: Detectar novas mensagens</string>
     <string name="permissions_send_sms">• SEND_SMS: Encaminhar via SMS</string>
     <string name="permissions_privacy_note">Suas mensagens são processadas localmente e encaminhadas apenas de acordo com suas regras. Nenhum dado é enviado para servidores externos.</string>

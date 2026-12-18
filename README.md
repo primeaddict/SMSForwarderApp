@@ -33,7 +33,7 @@
 ## Requirements
 
 - Android 7.0 (API 24) or higher
-- SMS permissions (`RECEIVE_SMS`, `READ_SMS`, `SEND_SMS`)
+- SMS permissions (`RECEIVE_SMS`, `SEND_SMS`)
 - Notification permission (Android 13+, for foreground service and forwarding status)
 - Optional: battery optimization exemption for reliable background operation
 
@@ -43,6 +43,17 @@
 2. Grant SMS permissions when prompted
 3. Create forwarding rules with the **+** button
 4. Optionally enable **Keep app running** and battery optimization exemption in **Settings** for maximum reliability
+
+## SMS Only (No RCS, iMessage, or WhatsApp)
+
+This app forwards **SMS only**. Android does not deliver RCS chats, iMessage, WhatsApp, or other internet-based messages as SMS, so no third-party app can receive or forward them.
+
+If test messages are not being forwarded:
+
+- **Google Messages:** RCS chat is on by default. Long-press the send button and choose **Send as SMS**, or turn off RCS chats in Google Messages settings (your carrier must support SMS fallback).
+- **iPhone senders:** Ask them to turn off iMessage or send the message as SMS/text (green bubble).
+- **Verify the app state:** Check that SMS permissions are granted, at least one rule is enabled, and **Keep app running** plus battery optimization exemption are on in Settings.
+- **Check forwarding confirmations:** Successful forwards post a "SMS Forwarded" notification, which is a quick way to confirm the rule matched. Standard carrier SMS delivery can still take a few seconds.
 
 ## Android 17 Readiness & Roadmap
 
@@ -91,7 +102,29 @@ Requirements: JDK 17 and the Android SDK (compile SDK 36).
 ./gradlew assembleDebug
 ```
 
-The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. Release builds require your own signing configuration.
+The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+
+### Release Builds
+
+Release builds are signed with your own keystore, configured either through a `keystore.properties` file in the project root (not committed) or environment variables:
+
+```properties
+storeFile=/absolute/path/to/release.jks
+storePassword=your-store-password
+keyAlias=your-key-alias
+keyPassword=your-key-password
+```
+
+Environment variable equivalents: `SMSFORWARDER_STORE_FILE`, `SMSFORWARDER_STORE_PASSWORD`, `SMSFORWARDER_KEY_ALIAS`, `SMSFORWARDER_KEY_PASSWORD`.
+
+```bash
+./gradlew bundleRelease   # Play Store AAB -> app/build/outputs/bundle/release/app-release.aab
+./gradlew assembleRelease # Signed APK for direct install/testing
+```
+
+Without a signing configuration, release outputs are left unsigned. Never commit your keystore or `keystore.properties`.
+
+Play Store listing text, Data Safety answers, and permission declarations are prepared in [`play-store/`](play-store/).
 
 ## Privacy
 

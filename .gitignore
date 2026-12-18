@@ -14,12 +14,13 @@
 .cxx
 local.properties
 
-# Signing keys
+# Signing keys / credentials
 *.jks
 *.keystore
 *.p12
 *.pem
 *.key
+keystore.properties
 
 # Build artifacts
 /app/build/

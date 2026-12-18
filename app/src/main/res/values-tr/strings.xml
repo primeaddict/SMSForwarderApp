@@ -26,7 +26,6 @@
     <!-- Permissions Dialog -->
     <string name="permissions_title">SMS İzinleri Gerekli</string>
     <string name="permissions_message">SMS mesajlarını otomatik olarak yönlendirmek için bu uygulamanın aşağıdaki izinlere ihtiyacı var:</string>
-    <string name="permissions_read_sms">• READ_SMS: Gelen mesajları oku</string>
     <string name="permissions_receive_sms">• RECEIVE_SMS: Yeni mesajları algıla</string>
     <string name="permissions_send_sms">• SEND_SMS: SMS ile yönlendir</string>
     <string name="permissions_privacy_note">Mesajlarınız yerel olarak işlenir ve yalnızca kurallarınıza göre yönlendirilir. Harici sunuculara hiçbir veri gönderilmez.</string>

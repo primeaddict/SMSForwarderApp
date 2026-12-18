@@ -28,7 +28,6 @@ vío de SMS</string>
     <!-- Permissions Dialog -->
     <string name="permissions_title">Permisos de SMS requeridos</string>
     <string name="permissions_message">Para reenviar mensajes SMS automáticamente, esta aplicación necesita los siguientes permisos:</string>
-    <string name="permissions_read_sms">• READ_SMS: Leer mensajes entrantes</string>
     <string name="permissions_receive_sms">• RECEIVE_SMS: Detectar nuevos mensajes</string>
     <string name="permissions_send_sms">• SEND_SMS: Reenviar por SMS</string>
     <string name="permissions_privacy_note">Tus mensajes se procesan localmente y solo se reenvían según tus reglas. No se envían datos a servidores externos.</string>

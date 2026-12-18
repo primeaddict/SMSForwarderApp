@@ -26,7 +26,6 @@
     <!-- Permissions Dialog -->
     <string name="permissions_title">SMS Permissions Required</string>
     <string name="permissions_message">To automatically forward SMS messages, this app needs the following permissions:</string>
-    <string name="permissions_read_sms">• READ_SMS: Read incoming messages</string>
     <string name="permissions_receive_sms">• RECEIVE_SMS: Detect new messages</string>
     <string name="permissions_send_sms">• SEND_SMS: Forward via SMS</string>
     <string name="permissions_privacy_note">Your messages are processed locally and only forwarded according to your rules. No data is sent to external servers.</string>

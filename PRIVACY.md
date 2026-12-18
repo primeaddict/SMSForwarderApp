@@ -10,15 +10,15 @@ SMS Forwarder App is an Android application that forwards incoming SMS messages 
 
 ## How SMS Data Is Used
 
-- Incoming SMS messages are read on your device solely to determine whether they match a forwarding rule you created.
+- The app only works with SMS. Messages sent through RCS, iMessage, WhatsApp, or other internet-based messaging services are not SMS and are never seen by the app.
+- Incoming SMS content is delivered to the app by Android in the `SMS_RECEIVED` broadcast and is used on your device solely to determine whether it matches a forwarding rule you created.
 - Messages matching an enabled rule are forwarded as SMS through your mobile carrier's SMS service to the phone numbers you specified in the rule.
 - Rule configurations (names, recipient phone numbers, sender/content filters, and enabled state) are stored locally in a database on your device.
 - The app does not upload SMS content or rule data to any server.
 
 ## Permissions Explained
 
-- **RECEIVE_SMS:** Receive notifications of new incoming SMS messages.
-- **READ_SMS:** Read incoming SMS messages for rule matching.
+- **RECEIVE_SMS:** Receive incoming SMS messages, including their sender and content, for rule matching. (The app does not read your SMS inbox or message history, so it does not request `READ_SMS`.)
 - **SEND_SMS:** Forward matching SMS messages to the phone numbers you configure.
 - **RECEIVE_BOOT_COMPLETED:** Restart the optional background monitoring service after device reboot.
 - **FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE:** Keep the optional SMS monitoring service running reliably.

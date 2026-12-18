@@ -61,7 +61,7 @@ fun AddEditRuleDialog(
 
     // Auto-generate rule name based on configuration
     val generatedName = remember(recipients.toList(), forwardingMode, filterAllMessages) {
-        val validRecipients = recipients.filter { it.isNotBlank() }
+        val validRecipients = recipients.map { it.trim() }.filter { it.isNotBlank() }
 
         val recipientText = if (validRecipients.isNotEmpty()) {
             if (validRecipients.size == 1) validRecipients[0]
@@ -162,11 +162,12 @@ fun AddEditRuleDialog(
 
                                 // Validate all recipients
                                 recipients.forEachIndexed { index, recipient ->
-                                    if (recipient.isBlank()) {
+                                    val trimmedRecipient = recipient.trim()
+                                    if (trimmedRecipient.isBlank()) {
                                         recipientErrors[index] = context.getString(R.string.error_recipient_required)
                                         hasError = true
                                     } else {
-                                        val validationError = validatePhoneNumber(recipient)
+                                        val validationError = validatePhoneNumber(trimmedRecipient)
                                         if (validationError != null) {
                                             recipientErrors[index] = validationError
                                             hasError = true
@@ -174,7 +175,7 @@ fun AddEditRuleDialog(
                                     }
                                 }
 
-                                val validRecipients = recipients.filter { it.isNotBlank() }
+                                val validRecipients = recipients.map { it.trim() }.filter { it.isNotBlank() }
                                 if (validRecipients.isEmpty()) {
                                     // Show error on first field if all are empty
                                     if (recipients.isNotEmpty()) {

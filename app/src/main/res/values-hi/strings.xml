@@ -26,7 +26,6 @@
     <!-- Permissions Dialog -->
     <string name="permissions_title">SMS अनुमतियां आवश्यक हैं</string>
     <string name="permissions_message">SMS संदेशों को स्वचालित रूप से अग्रेषित करने के लिए, इस ऐप को निम्नलिखित अनुमतियों की आवश्यकता है:</string>
-    <string name="permissions_read_sms">• READ_SMS: आने वाले संदेश पढ़ें</string>
     <string name="permissions_receive_sms">• RECEIVE_SMS: नए संदेशों का पता लगाएं</string>
     <string name="permissions_send_sms">• SEND_SMS: SMS के माध्यम से अग्रेषित करें</string>
     <string name="permissions_privacy_note">आपके संदेश स्थानीय रूप से संसाधित किए जाते हैं और केवल आपके नियमों के अनुसार अग्रेषित किए जाते हैं। बाहरी सर्वर पर कोई डेटा नहीं भेजा जाता है।</string>

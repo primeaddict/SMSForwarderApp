@@ -178,10 +178,6 @@ fun RulesScreen(
                         style = MaterialTheme.typography.bodyMedium
                     )
                     Text(
-                        text = stringResource(R.string.permissions_read_sms),
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                    Text(
                         text = stringResource(R.string.permissions_receive_sms),
                         style = MaterialTheme.typography.bodySmall
                     )
