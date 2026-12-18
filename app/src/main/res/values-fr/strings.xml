@@ -1,0 +1,72 @@
+<resources>
+    <!-- App Name -->
+    <string name="app_name">Application de transfert SMS</string>
+
+    <!-- Main Screen -->
+    <string name="title_sms_forwarder">Transfert SMS</string>
+    <string name="title_settings">Paramètres</string>
+    <string name="cd_back">Retour</string>
+    <string name="cd_settings">Paramètres</string>
+    <string name="cd_add_rule">Ajouter une règle</string>
+
+    <!-- Rules Screen -->
+    <string name="rules_empty_title">Aucune règle pour le moment</string>
+    <string name="rules_empty_subtitle">Appuyez sur + pour créer votre première règle de transfert</string>
+    <string name="rule_delete_title">Supprimer la règle</string>
+    <string name="rule_delete_message">Voulez-vous vraiment supprimer \"%1$s\" ? Cette action ne peut pas être annulée.</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="cd_delete">Supprimer</string>
+    <string name="rule_recipients_count">%1$d destinataire</string>
+    <string name="rule_recipients_count_plural">%1$d destinataires</string>
+    <string name="rule_filter_from">De : %1$s</string>
+    <string name="rule_filter_contains">Contient : %1$s</string>
+    <string name="rule_forward_all">Transférer tous les messages</string>
+
+    <!-- Permissions Dialog -->
+    <string name="permissions_title">Autorisations SMS requises</string>
+    <string name="permissions_message">Pour transférer automatiquement les messages SMS, cette application a besoin des autorisations suivantes :</string>
+    <string name="permissions_read_sms">• READ_SMS : Lire les messages entrants</string>
+    <string name="permissions_receive_sms">• RECEIVE_SMS : Détecter les nouveaux messages</string>
+    <string name="permissions_send_sms">• SEND_SMS : Transférer par SMS</string>
+    <string name="permissions_privacy_note">Vos messages sont traités localement et transférés uniquement selon vos règles. Aucune donnée n\'est envoyée à des serveurs externes.</string>
+    <string name="action_grant_permissions">Accorder les autorisations</string>
+
+    <!-- Add/Edit Rule Dialog -->
+    <string name="cd_close">Fermer</string>
+    <string name="dialog_add_rule_title">Ajouter une règle</string>
+    <string name="dialog_edit_rule_title">Modifier la règle</string>
+    <string name="rule_name_auto_generated">Nom de la règle (auto-généré) :</string>
+    <string name="rule_forwarding_mode">Mode de transfert</string>
+    <string name="mode_sms">SMS</string>
+    <string name="rule_recipients">Destinataires</string>
+    <string name="label_phone_numbers">Numéros de téléphone</string>
+    <string name="placeholder_phone_numbers">+1234567890, +9876543210</string>
+    <string name="rule_filters">Filtres</string>
+    <string name="filter_forward_all">Transférer tous les messages</string>
+    <string name="filter_forward_all_description">Lorsqu\'activé, transfère tous les SMS entrants sans filtrage</string>
+    <string name="filter_by_sender">Filtrer par expéditeur</string>
+    <string name="placeholder_sender_filter">+1234567890 ou motif</string>
+    <string name="hint_sender_filter">Optionnel : Transférer uniquement depuis ce numéro</string>
+    <string name="filter_by_content">Filtrer par contenu</string>
+    <string name="placeholder_content_filter">urgent, réunion, etc.</string>
+    <string name="hint_content_filter">Optionnel : Transférer uniquement les messages contenant ces mots-clés</string>
+    <string name="filter_logic">Logique de filtrage</string>
+    <string name="filter_logic_and">ET (les deux doivent correspondre)</string>
+    <string name="filter_logic_or">OU (l\'un peut correspondre)</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="error_recipient_required">Au moins un destinataire est requis</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_about">À propos</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_version_value">1.0.0</string>
+    <string name="settings_build">Build</string>
+    <string name="settings_build_value">Debug</string>
+
+    <!-- SMS Forwarding Messages -->
+    <string name="forward_message_header">SMS transféré</string>
+    <string name="forward_message_from">De : %1$s</string>
+    <string name="forward_message_time">Heure : %1$s</string>
+    <string name="forward_message_footer">Ce SMS a été transféré automatiquement par %1$s</string>
+</resources>

@@ -1,0 +1,72 @@
+<resources>
+    <!-- App Name -->
+    <string name="app_name">SMS転送アプリ</string>
+
+    <!-- Main Screen -->
+    <string name="title_sms_forwarder">SMS転送</string>
+    <string name="title_settings">設定</string>
+    <string name="cd_back">戻る</string>
+    <string name="cd_settings">設定</string>
+    <string name="cd_add_rule">ルールを追加</string>
+
+    <!-- Rules Screen -->
+    <string name="rules_empty_title">ルールがありません</string>
+    <string name="rules_empty_subtitle">+ をタップして最初の転送ルールを作成</string>
+    <string name="rule_delete_title">ルールを削除</string>
+    <string name="rule_delete_message">「%1$s」を削除してもよろしいですか？この操作は元に戻せません。</string>
+    <string name="action_delete">削除</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="cd_delete">削除</string>
+    <string name="rule_recipients_count">%1$d 人の宛先</string>
+    <string name="rule_recipients_count_plural">%1$d 人の宛先</string>
+    <string name="rule_filter_from">送信元：%1$s</string>
+    <string name="rule_filter_contains">含む：%1$s</string>
+    <string name="rule_forward_all">すべてのメッセージを転送</string>
+
+    <!-- Permissions Dialog -->
+    <string name="permissions_title">SMS権限が必要です</string>
+    <string name="permissions_message">SMSメッセージを自動的に転送するには、このアプリに次の権限が必要です：</string>
+    <string name="permissions_read_sms">• READ_SMS：受信メッセージを読む</string>
+    <string name="permissions_receive_sms">• RECEIVE_SMS：新しいメッセージを検出</string>
+    <string name="permissions_send_sms">• SEND_SMS：SMS経由で転送</string>
+    <string name="permissions_privacy_note">メッセージはローカルで処理され、ルールに従ってのみ転送されます。外部サーバーにデータは送信されません。</string>
+    <string name="action_grant_permissions">権限を付与</string>
+
+    <!-- Add/Edit Rule Dialog -->
+    <string name="cd_close">閉じる</string>
+    <string name="dialog_add_rule_title">ルールを追加</string>
+    <string name="dialog_edit_rule_title">ルールを編集</string>
+    <string name="rule_name_auto_generated">ルール名（自動生成）：</string>
+    <string name="rule_forwarding_mode">転送モード</string>
+    <string name="mode_sms">SMS</string>
+    <string name="rule_recipients">宛先</string>
+    <string name="label_phone_numbers">電話番号</string>
+    <string name="placeholder_phone_numbers">+1234567890, +9876543210</string>
+    <string name="rule_filters">フィルター</string>
+    <string name="filter_forward_all">すべてのメッセージを転送</string>
+    <string name="filter_forward_all_description">有効にすると、フィルタリングせずにすべての着信SMSを転送します</string>
+    <string name="filter_by_sender">送信者でフィルター</string>
+    <string name="placeholder_sender_filter">+1234567890 またはパターン</string>
+    <string name="hint_sender_filter">オプション：この番号からのみ転送</string>
+    <string name="filter_by_content">内容でフィルター</string>
+    <string name="placeholder_content_filter">緊急、会議など</string>
+    <string name="hint_content_filter">オプション：これらのキーワードを含むメッセージのみを転送</string>
+    <string name="filter_logic">フィルターロジック</string>
+    <string name="filter_logic_and">AND（両方一致）</string>
+    <string name="filter_logic_or">OR（いずれか一致）</string>
+    <string name="action_save">保存</string>
+    <string name="error_recipient_required">少なくとも1人の宛先が必要です</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_about">について</string>
+    <string name="settings_version">バージョン</string>
+    <string name="settings_version_value">1.0.0</string>
+    <string name="settings_build">ビルド</string>
+    <string name="settings_build_value">Debug</string>
+
+    <!-- SMS Forwarding Messages -->
+    <string name="forward_message_header">転送されたSMS</string>
+    <string name="forward_message_from">送信元：%1$s</string>
+    <string name="forward_message_time">時刻：%1$s</string>
+    <string name="forward_message_footer">このSMSは%1$sによって自動転送されました</string>
+</resources>

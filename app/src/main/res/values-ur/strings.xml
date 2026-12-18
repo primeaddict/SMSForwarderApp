@@ -1,0 +1,72 @@
+<resources>
+    <!-- App Name -->
+    <string name="app_name">SMS فارورڈنگ ایپ</string>
+
+    <!-- Main Screen -->
+    <string name="title_sms_forwarder">SMS فارورڈنگ</string>
+    <string name="title_settings">ترتیبات</string>
+    <string name="cd_back">واپس</string>
+    <string name="cd_settings">ترتیبات</string>
+    <string name="cd_add_rule">قاعدہ شامل کریں</string>
+
+    <!-- Rules Screen -->
+    <string name="rules_empty_title">ابھی تک کوئی قاعدہ نہیں</string>
+    <string name="rules_empty_subtitle">اپنا پہلا فارورڈنگ قاعدہ بنانے کے لیے + پر تھپتھپائیں</string>
+    <string name="rule_delete_title">قاعدہ حذف کریں</string>
+    <string name="rule_delete_message">کیا آپ واقعی \"%1$s\" کو حذف کرنا چاہتے ہیں؟ اس عمل کو کالعدم نہیں کیا جا سکتا۔</string>
+    <string name="action_delete">حذف کریں</string>
+    <string name="action_cancel">منسوخ کریں</string>
+    <string name="cd_delete">حذف کریں</string>
+    <string name="rule_recipients_count">%1$d وصول کنندہ</string>
+    <string name="rule_recipients_count_plural">%1$d وصول کنندگان</string>
+    <string name="rule_filter_from">سے: %1$s</string>
+    <string name="rule_filter_contains">شامل ہے: %1$s</string>
+    <string name="rule_forward_all">تمام پیغامات فارورڈ کریں</string>
+
+    <!-- Permissions Dialog -->
+    <string name="permissions_title">SMS اجازتیں درکار ہیں</string>
+    <string name="permissions_message">خودکار طور پر SMS پیغامات فارورڈ کرنے کے لیے، اس ایپ کو درج ذیل اجازتوں کی ضرورت ہے:</string>
+    <string name="permissions_read_sms">• READ_SMS: آنے والے پیغامات پڑھیں</string>
+    <string name="permissions_receive_sms">• RECEIVE_SMS: نئے پیغامات کا پتہ لگائیں</string>
+    <string name="permissions_send_sms">• SEND_SMS: SMS کے ذریعے فارورڈ کریں</string>
+    <string name="permissions_privacy_note">آپ کے پیغامات مقامی طور پر پروسیس کیے جاتے ہیں اور صرف آپ کے قواعد کے مطابق فارورڈ کیے جاتے ہیں۔ کوئی ڈیٹا بیرونی سرورز کو نہیں بھیجا جاتا۔</string>
+    <string name="action_grant_permissions">اجازتیں دیں</string>
+
+    <!-- Add/Edit Rule Dialog -->
+    <string name="cd_close">بند کریں</string>
+    <string name="dialog_add_rule_title">قاعدہ شامل کریں</string>
+    <string name="dialog_edit_rule_title">قاعدہ میں ترمیم کریں</string>
+    <string name="rule_name_auto_generated">قاعدہ کا نام (خودکار-تیار):</string>
+    <string name="rule_forwarding_mode">فارورڈنگ موڈ</string>
+    <string name="mode_sms">SMS</string>
+    <string name="rule_recipients">وصول کنندگان</string>
+    <string name="label_phone_numbers">فون نمبر</string>
+    <string name="placeholder_phone_numbers">+1234567890, +9876543210</string>
+    <string name="rule_filters">فلٹرز</string>
+    <string name="filter_forward_all">تمام پیغامات فارورڈ کریں</string>
+    <string name="filter_forward_all_description">فعال ہونے پر، فلٹرنگ کے بغیر تمام آنے والے SMS فارورڈ کرتا ہے</string>
+    <string name="filter_by_sender">بھیجنے والے کے لحاظ سے فلٹر کریں</string>
+    <string name="placeholder_sender_filter">+1234567890 یا پیٹرن</string>
+    <string name="hint_sender_filter">اختیاری: صرف اس نمبر سے فارورڈ کریں</string>
+    <string name="filter_by_content">مواد کے لحاظ سے فلٹر کریں</string>
+    <string name="placeholder_content_filter">فوری، میٹنگ، وغیرہ۔</string>
+    <string name="hint_content_filter">اختیاری: صرف ان مطلوبہ الفاظ والے پیغامات فارورڈ کریں</string>
+    <string name="filter_logic">فلٹر لاجک</string>
+    <string name="filter_logic_and">اور (دونوں مماثل ہونے چاہیے)</string>
+    <string name="filter_logic_or">یا (کوئی ایک مماثل ہو سکتا ہے)</string>
+    <string name="action_save">محفوظ کریں</string>
+    <string name="error_recipient_required">کم از کم ایک وصول کنندہ درکار ہے</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_about">کے بارے میں</string>
+    <string name="settings_version">ورژن</string>
+    <string name="settings_version_value">1.0.0</string>
+    <string name="settings_build">بلڈ</string>
+    <string name="settings_build_value">Debug</string>
+
+    <!-- SMS Forwarding Messages -->
+    <string name="forward_message_header">فارورڈ شدہ SMS</string>
+    <string name="forward_message_from">سے: %1$s</string>
+    <string name="forward_message_time">وقت: %1$s</string>
+    <string name="forward_message_footer">یہ SMS %1$s کی طرف سے خودکار طور پر فارورڈ کیا گیا</string>
+</resources>

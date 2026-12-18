@@ -1,0 +1,72 @@
+<resources>
+    <!-- App Name -->
+    <string name="app_name">App di Inoltro SMS</string>
+
+    <!-- Main Screen -->
+    <string name="title_sms_forwarder">Inoltro SMS</string>
+    <string name="title_settings">Impostazioni</string>
+    <string name="cd_back">Indietro</string>
+    <string name="cd_settings">Impostazioni</string>
+    <string name="cd_add_rule">Aggiungi regola</string>
+
+    <!-- Rules Screen -->
+    <string name="rules_empty_title">Ancora nessuna regola</string>
+    <string name="rules_empty_subtitle">Tocca + per creare la tua prima regola di inoltro</string>
+    <string name="rule_delete_title">Elimina regola</string>
+    <string name="rule_delete_message">Sei sicuro di voler eliminare \"%1$s\"? Questa azione non può essere annullata.</string>
+    <string name="action_delete">Elimina</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="cd_delete">Elimina</string>
+    <string name="rule_recipients_count">%1$d destinatario</string>
+    <string name="rule_recipients_count_plural">%1$d destinatari</string>
+    <string name="rule_filter_from">Da: %1$s</string>
+    <string name="rule_filter_contains">Contiene: %1$s</string>
+    <string name="rule_forward_all">Inoltra tutti i messaggi</string>
+
+    <!-- Permissions Dialog -->
+    <string name="permissions_title">Autorizzazioni SMS richieste</string>
+    <string name="permissions_message">Per inoltrare automaticamente i messaggi SMS, questa app necessita delle seguenti autorizzazioni:</string>
+    <string name="permissions_read_sms">• READ_SMS: Leggi messaggi in arrivo</string>
+    <string name="permissions_receive_sms">• RECEIVE_SMS: Rileva nuovi messaggi</string>
+    <string name="permissions_send_sms">• SEND_SMS: Inoltra tramite SMS</string>
+    <string name="permissions_privacy_note">I tuoi messaggi vengono elaborati localmente e inoltrati solo secondo le tue regole. Nessun dato viene inviato a server esterni.</string>
+    <string name="action_grant_permissions">Concedi autorizzazioni</string>
+
+    <!-- Add/Edit Rule Dialog -->
+    <string name="cd_close">Chiudi</string>
+    <string name="dialog_add_rule_title">Aggiungi regola</string>
+    <string name="dialog_edit_rule_title">Modifica regola</string>
+    <string name="rule_name_auto_generated">Nome regola (auto-generato):</string>
+    <string name="rule_forwarding_mode">Modalità di inoltro</string>
+    <string name="mode_sms">SMS</string>
+    <string name="rule_recipients">Destinatari</string>
+    <string name="label_phone_numbers">Numeri di telefono</string>
+    <string name="placeholder_phone_numbers">+1234567890, +9876543210</string>
+    <string name="rule_filters">Filtri</string>
+    <string name="filter_forward_all">Inoltra tutti i messaggi</string>
+    <string name="filter_forward_all_description">Quando abilitato, inoltra tutti gli SMS in arrivo senza filtrare</string>
+    <string name="filter_by_sender">Filtra per mittente</string>
+    <string name="placeholder_sender_filter">+1234567890 o modello</string>
+    <string name="hint_sender_filter">Facoltativo: Inoltra solo da questo numero</string>
+    <string name="filter_by_content">Filtra per contenuto</string>
+    <string name="placeholder_content_filter">urgente, riunione, ecc.</string>
+    <string name="hint_content_filter">Facoltativo: Inoltra solo messaggi contenenti queste parole chiave</string>
+    <string name="filter_logic">Logica di filtro</string>
+    <string name="filter_logic_and">E (entrambi devono corrispondere)</string>
+    <string name="filter_logic_or">O (uno qualsiasi può corrispondere)</string>
+    <string name="action_save">Salva</string>
+    <string name="error_recipient_required">È richiesto almeno un destinatario</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_about">Informazioni</string>
+    <string name="settings_version">Versione</string>
+    <string name="settings_version_value">1.0.0</string>
+    <string name="settings_build">Build</string>
+    <string name="settings_build_value">Debug</string>
+
+    <!-- SMS Forwarding Messages -->
+    <string name="forward_message_header">SMS inoltrato</string>
+    <string name="forward_message_from">Da: %1$s</string>
+    <string name="forward_message_time">Ora: %1$s</string>
+    <string name="forward_message_footer">Questo SMS è stato inoltrato automaticamente da %1$s</string>
+</resources>

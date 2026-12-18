@@ -1,0 +1,72 @@
+<resources>
+    <!-- App Name -->
+    <string name="app_name">短信转发应用</string>
+
+    <!-- Main Screen -->
+    <string name="title_sms_forwarder">短信转发</string>
+    <string name="title_settings">设置</string>
+    <string name="cd_back">返回</string>
+    <string name="cd_settings">设置</string>
+    <string name="cd_add_rule">添加规则</string>
+
+    <!-- Rules Screen -->
+    <string name="rules_empty_title">暂无规则</string>
+    <string name="rules_empty_subtitle">点击 + 创建您的第一条转发规则</string>
+    <string name="rule_delete_title">删除规则</string>
+    <string name="rule_delete_message">您确定要删除"%1$s"吗？此操作无法撤消。</string>
+    <string name="action_delete">删除</string>
+    <string name="action_cancel">取消</string>
+    <string name="cd_delete">删除</string>
+    <string name="rule_recipients_count">%1$d 个收件人</string>
+    <string name="rule_recipients_count_plural">%1$d 个收件人</string>
+    <string name="rule_filter_from">来自：%1$s</string>
+    <string name="rule_filter_contains">包含：%1$s</string>
+    <string name="rule_forward_all">转发所有消息</string>
+
+    <!-- Permissions Dialog -->
+    <string name="permissions_title">需要短信权限</string>
+    <string name="permissions_message">要自动转发短信，此应用需要以下权限：</string>
+    <string name="permissions_read_sms">• READ_SMS：读取收到的消息</string>
+    <string name="permissions_receive_sms">• RECEIVE_SMS：检测新消息</string>
+    <string name="permissions_send_sms">• SEND_SMS：通过短信转发</string>
+    <string name="permissions_privacy_note">您的消息将在本地处理，仅根据您的规则转发。不会向外部服务器发送任何数据。</string>
+    <string name="action_grant_permissions">授予权限</string>
+
+    <!-- Add/Edit Rule Dialog -->
+    <string name="cd_close">关闭</string>
+    <string name="dialog_add_rule_title">添加规则</string>
+    <string name="dialog_edit_rule_title">编辑规则</string>
+    <string name="rule_name_auto_generated">规则名称（自动生成）：</string>
+    <string name="rule_forwarding_mode">转发模式</string>
+    <string name="mode_sms">短信</string>
+    <string name="rule_recipients">收件人</string>
+    <string name="label_phone_numbers">电话号码</string>
+    <string name="placeholder_phone_numbers">+1234567890, +9876543210</string>
+    <string name="rule_filters">过滤器</string>
+    <string name="filter_forward_all">转发所有消息</string>
+    <string name="filter_forward_all_description">启用后，将转发所有传入的短信而不进行过滤</string>
+    <string name="filter_by_sender">按发件人过滤</string>
+    <string name="placeholder_sender_filter">+1234567890 或模式</string>
+    <string name="hint_sender_filter">可选：仅从此号码转发</string>
+    <string name="filter_by_content">按内容过滤</string>
+    <string name="placeholder_content_filter">紧急、会议等</string>
+    <string name="hint_content_filter">可选：仅转发包含这些关键字的消息</string>
+    <string name="filter_logic">过滤逻辑</string>
+    <string name="filter_logic_and">与（两者都必须匹配）</string>
+    <string name="filter_logic_or">或（任一可以匹配）</string>
+    <string name="action_save">保存</string>
+    <string name="error_recipient_required">至少需要一个收件人</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_about">关于</string>
+    <string name="settings_version">版本</string>
+    <string name="settings_version_value">1.0.0</string>
+    <string name="settings_build">构建</string>
+    <string name="settings_build_value">Debug</string>
+
+    <!-- SMS Forwarding Messages -->
+    <string name="forward_message_header">转发的短信</string>
+    <string name="forward_message_from">发件人：%1$s</string>
+    <string name="forward_message_time">时间：%1$s</string>
+    <string name="forward_message_footer">此短信已由 %1$s 自动转发</string>
+</resources>

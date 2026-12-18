@@ -1,0 +1,72 @@
+<resources>
+    <!-- App Name -->
+    <string name="app_name">Приложение пересылки SMS</string>
+
+    <!-- Main Screen -->
+    <string name="title_sms_forwarder">Пересылка SMS</string>
+    <string name="title_settings">Настройки</string>
+    <string name="cd_back">Назад</string>
+    <string name="cd_settings">Настройки</string>
+    <string name="cd_add_rule">Добавить правило</string>
+
+    <!-- Rules Screen -->
+    <string name="rules_empty_title">Пока нет правил</string>
+    <string name="rules_empty_subtitle">Нажмите +, чтобы создать первое правило пересылки</string>
+    <string name="rule_delete_title">Удалить правило</string>
+    <string name="rule_delete_message">Вы уверены, что хотите удалить \"%1$s\"? Это действие нельзя отменить.</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="cd_delete">Удалить</string>
+    <string name="rule_recipients_count">%1$d получатель</string>
+    <string name="rule_recipients_count_plural">%1$d получателей</string>
+    <string name="rule_filter_from">От: %1$s</string>
+    <string name="rule_filter_contains">Содержит: %1$s</string>
+    <string name="rule_forward_all">Пересылать все сообщения</string>
+
+    <!-- Permissions Dialog -->
+    <string name="permissions_title">Требуются разрешения SMS</string>
+    <string name="permissions_message">Для автоматической пересылки SMS-сообщений этому приложению требуются следующие разрешения:</string>
+    <string name="permissions_read_sms">• READ_SMS: Чтение входящих сообщений</string>
+    <string name="permissions_receive_sms">• RECEIVE_SMS: Обнаружение новых сообщений</string>
+    <string name="permissions_send_sms">• SEND_SMS: Пересылка через SMS</string>
+    <string name="permissions_privacy_note">Ваши сообщения обрабатываются локально и пересылаются только в соответствии с вашими правилами. Данные не отправляются на внешние серверы.</string>
+    <string name="action_grant_permissions">Предоставить разрешения</string>
+
+    <!-- Add/Edit Rule Dialog -->
+    <string name="cd_close">Закрыть</string>
+    <string name="dialog_add_rule_title">Добавить правило</string>
+    <string name="dialog_edit_rule_title">Изменить правило</string>
+    <string name="rule_name_auto_generated">Имя правила (автоматически):</string>
+    <string name="rule_forwarding_mode">Режим пересылки</string>
+    <string name="mode_sms">SMS</string>
+    <string name="rule_recipients">Получатели</string>
+    <string name="label_phone_numbers">Телефонные номера</string>
+    <string name="placeholder_phone_numbers">+1234567890, +9876543210</string>
+    <string name="rule_filters">Фильтры</string>
+    <string name="filter_forward_all">Пересылать все сообщения</string>
+    <string name="filter_forward_all_description">При включении пересылает все входящие SMS без фильтрации</string>
+    <string name="filter_by_sender">Фильтр по отправителю</string>
+    <string name="placeholder_sender_filter">+1234567890 или шаблон</string>
+    <string name="hint_sender_filter">Необязательно: Пересылать только с этого номера</string>
+    <string name="filter_by_content">Фильтр по содержанию</string>
+    <string name="placeholder_content_filter">срочно, встреча и т.д.</string>
+    <string name="hint_content_filter">Необязательно: Пересылать только сообщения с этими ключевыми словами</string>
+    <string name="filter_logic">Логика фильтра</string>
+    <string name="filter_logic_and">И (оба должны совпадать)</string>
+    <string name="filter_logic_or">ИЛИ (любое может совпадать)</string>
+    <string name="action_save">Сохранить</string>
+    <string name="error_recipient_required">Требуется хотя бы один получатель</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_about">О программе</string>
+    <string name="settings_version">Версия</string>
+    <string name="settings_version_value">1.0.0</string>
+    <string name="settings_build">Сборка</string>
+    <string name="settings_build_value">Debug</string>
+
+    <!-- SMS Forwarding Messages -->
+    <string name="forward_message_header">Пересланное SMS</string>
+    <string name="forward_message_from">От: %1$s</string>
+    <string name="forward_message_time">Время: %1$s</string>
+    <string name="forward_message_footer">Это SMS-сообщение было автоматически переслано приложением %1$s</string>
+</resources>

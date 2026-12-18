@@ -1,0 +1,74 @@
+<resources>
+    <!-- App Name -->
+    <string name="app_name">App de Reenvío de SMS</string>
+
+    <!-- Main Screen -->
+    <string name="title_sms_forwarder">Reen
+
+vío de SMS</string>
+    <string name="title_settings">Configuración</string>
+    <string name="cd_back">Atrás</string>
+    <string name="cd_settings">Configuración</string>
+    <string name="cd_add_rule">Agregar regla</string>
+
+    <!-- Rules Screen -->
+    <string name="rules_empty_title">Aún no hay reglas</string>
+    <string name="rules_empty_subtitle">Toca + para crear tu primera regla de reenvío</string>
+    <string name="rule_delete_title">Eliminar regla</string>
+    <string name="rule_delete_message">¿Estás seguro de que quieres eliminar \"%1$s\"? Esta acción no se puede deshacer.</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="cd_delete">Eliminar</string>
+    <string name="rule_recipients_count">%1$d destinatario</string>
+    <string name="rule_recipients_count_plural">%1$d destinatarios</string>
+    <string name="rule_filter_from">De: %1$s</string>
+    <string name="rule_filter_contains">Contiene: %1$s</string>
+    <string name="rule_forward_all">Reenviar todos los mensajes</string>
+
+    <!-- Permissions Dialog -->
+    <string name="permissions_title">Permisos de SMS requeridos</string>
+    <string name="permissions_message">Para reenviar mensajes SMS automáticamente, esta aplicación necesita los siguientes permisos:</string>
+    <string name="permissions_read_sms">• READ_SMS: Leer mensajes entrantes</string>
+    <string name="permissions_receive_sms">• RECEIVE_SMS: Detectar nuevos mensajes</string>
+    <string name="permissions_send_sms">• SEND_SMS: Reenviar por SMS</string>
+    <string name="permissions_privacy_note">Tus mensajes se procesan localmente y solo se reenvían según tus reglas. No se envían datos a servidores externos.</string>
+    <string name="action_grant_permissions">Otorgar permisos</string>
+
+    <!-- Add/Edit Rule Dialog -->
+    <string name="cd_close">Cerrar</string>
+    <string name="dialog_add_rule_title">Agregar regla</string>
+    <string name="dialog_edit_rule_title">Editar regla</string>
+    <string name="rule_name_auto_generated">Nombre de regla (auto-generado):</string>
+    <string name="rule_forwarding_mode">Modo de reenvío</string>
+    <string name="mode_sms">SMS</string>
+    <string name="rule_recipients">Destinatarios</string>
+    <string name="label_phone_numbers">Números de teléfono</string>
+    <string name="placeholder_phone_numbers">+1234567890, +9876543210</string>
+    <string name="rule_filters">Filtros</string>
+    <string name="filter_forward_all">Reenviar todos los mensajes</string>
+    <string name="filter_forward_all_description">Cuando está habilitado, reenvía todos los SMS entrantes sin filtrar</string>
+    <string name="filter_by_sender">Filtrar por remitente</string>
+    <string name="placeholder_sender_filter">+1234567890 o patrón</string>
+    <string name="hint_sender_filter">Opcional: Solo reenviar de este número</string>
+    <string name="filter_by_content">Filtrar por contenido</string>
+    <string name="placeholder_content_filter">urgente, reunión, etc.</string>
+    <string name="hint_content_filter">Opcional: Solo reenviar mensajes que contengan estas palabras clave</string>
+    <string name="filter_logic">Lógica de filtro</string>
+    <string name="filter_logic_and">Y (ambos deben coincidir)</string>
+    <string name="filter_logic_or">O (cualquiera puede coincidir)</string>
+    <string name="action_save">Guardar</string>
+    <string name="error_recipient_required">Se requiere al menos un destinatario</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_about">Acerca de</string>
+    <string name="settings_version">Versión</string>
+    <string name="settings_version_value">1.0.0</string>
+    <string name="settings_build">Compilación</string>
+    <string name="settings_build_value">Debug</string>
+
+    <!-- SMS Forwarding Messages -->
+    <string name="forward_message_header">SMS reenviado</string>
+    <string name="forward_message_from">De: %1$s</string>
+    <string name="forward_message_time">Hora: %1$s</string>
+    <string name="forward_message_footer">Este SMS se reenvió automáticamente por %1$s</string>
+</resources>

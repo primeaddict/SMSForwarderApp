@@ -1,0 +1,72 @@
+<resources>
+    <!-- App Name -->
+    <string name="app_name">SMS ফরওয়ার্ডিং অ্যাপ</string>
+
+    <!-- Main Screen -->
+    <string name="title_sms_forwarder">SMS ফরওয়ার্ডিং</string>
+    <string name="title_settings">সেটিংস</string>
+    <string name="cd_back">পিছনে</string>
+    <string name="cd_settings">সেটিংস</string>
+    <string name="cd_add_rule">নিয়ম যোগ করুন</string>
+
+    <!-- Rules Screen -->
+    <string name="rules_empty_title">এখনও কোন নিয়ম নেই</string>
+    <string name="rules_empty_subtitle">আপনার প্রথম ফরওয়ার্ডিং নিয়ম তৈরি করতে + চাপুন</string>
+    <string name="rule_delete_title">নিয়ম মুছুন</string>
+    <string name="rule_delete_message">আপনি কি নিশ্চিত যে আপনি \"%1$s\" মুছতে চান? এই কাজটি পূর্বাবস্থায় ফেরানো যাবে না।</string>
+    <string name="action_delete">মুছুন</string>
+    <string name="action_cancel">বাতিল করুন</string>
+    <string name="cd_delete">মুছুন</string>
+    <string name="rule_recipients_count">%1$d জন প্রাপক</string>
+    <string name="rule_recipients_count_plural">%1$d জন প্রাপক</string>
+    <string name="rule_filter_from">থেকে: %1$s</string>
+    <string name="rule_filter_contains">রয়েছে: %1$s</string>
+    <string name="rule_forward_all">সমস্ত বার্তা ফরওয়ার্ড করুন</string>
+
+    <!-- Permissions Dialog -->
+    <string name="permissions_title">SMS অনুমতি প্রয়োজন</string>
+    <string name="permissions_message">স্বয়ংক্রিয়ভাবে SMS বার্তা ফরওয়ার্ড করতে, এই অ্যাপটির নিম্নলিখিত অনুমতিগুলির প্রয়োজন:</string>
+    <string name="permissions_read_sms">• READ_SMS: আগত বার্তা পড়ুন</string>
+    <string name="permissions_receive_sms">• RECEIVE_SMS: নতুন বার্তা সনাক্ত করুন</string>
+    <string name="permissions_send_sms">• SEND_SMS: SMS এর মাধ্যমে ফরওয়ার্ড করুন</string>
+    <string name="permissions_privacy_note">আপনার বার্তাগুলি স্থানীয়ভাবে প্রক্রিয়া করা হয় এবং শুধুমাত্র আপনার নিয়ম অনুযায়ী ফরওয়ার্ড করা হয়। কোনো ডেটা বাহ্যিক সার্ভারে পাঠানো হয় না।</string>
+    <string name="action_grant_permissions">অনুমতি দিন</string>
+
+    <!-- Add/Edit Rule Dialog -->
+    <string name="cd_close">বন্ধ করুন</string>
+    <string name="dialog_add_rule_title">নিয়ম যোগ করুন</string>
+    <string name="dialog_edit_rule_title">নিয়ম সম্পাদনা করুন</string>
+    <string name="rule_name_auto_generated">নিয়মের নাম (স্বয়ংক্রিয়-উৎপন্ন):</string>
+    <string name="rule_forwarding_mode">ফরওয়ার্ডিং মোড</string>
+    <string name="mode_sms">SMS</string>
+    <string name="rule_recipients">প্রাপক</string>
+    <string name="label_phone_numbers">ফোন নম্বর</string>
+    <string name="placeholder_phone_numbers">+1234567890, +9876543210</string>
+    <string name="rule_filters">ফিল্টার</string>
+    <string name="filter_forward_all">সমস্ত বার্তা ফরওয়ার্ড করুন</string>
+    <string name="filter_forward_all_description">সক্ষম করা হলে, ফিল্টারিং ছাড়াই সমস্ত আগত SMS ফরওয়ার্ড করে</string>
+    <string name="filter_by_sender">প্রেরক দ্বারা ফিল্টার করুন</string>
+    <string name="placeholder_sender_filter">+1234567890 বা প্যাটার্ন</string>
+    <string name="hint_sender_filter">ঐচ্ছিক: শুধুমাত্র এই নম্বর থেকে ফরওয়ার্ড করুন</string>
+    <string name="filter_by_content">বিষয়বস্তু দ্বারা ফিল্টার করুন</string>
+    <string name="placeholder_content_filter">জরুরি, বৈঠক, ইত্যাদি।</string>
+    <string name="hint_content_filter">ঐচ্ছিক: শুধুমাত্র এই মূল শব্দগুলি রয়েছে এমন বার্তা ফরওয়ার্ড করুন</string>
+    <string name="filter_logic">ফিল্টার লজিক</string>
+    <string name="filter_logic_and">এবং (উভয়ই মেলাতে হবে)</string>
+    <string name="filter_logic_or">বা (যেকোনো একটি মিলতে পারে)</string>
+    <string name="action_save">সংরক্ষণ করুন</string>
+    <string name="error_recipient_required">কমপক্ষে একজন প্রাপক প্রয়োজন</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_about">সম্পর্কে</string>
+    <string name="settings_version">সংস্করণ</string>
+    <string name="settings_version_value">1.0.0</string>
+    <string name="settings_build">বিল্ড</string>
+    <string name="settings_build_value">Debug</string>
+
+    <!-- SMS Forwarding Messages -->
+    <string name="forward_message_header">ফরওয়ার্ড করা SMS</string>
+    <string name="forward_message_from">থেকে: %1$s</string>
+    <string name="forward_message_time">সময়: %1$s</string>
+    <string name="forward_message_footer">এই এসএমএসটি %1$s দ্বারা স্বয়ংক্রিয়ভাবে ফরওয়ার্ড করা হয়েছে</string>
+</resources>

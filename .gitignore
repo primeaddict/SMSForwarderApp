@@ -1,0 +1,43 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Signing keys
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+
+# Build artifacts
+/app/build/
+/app/release/
+*.apk
+*.aab
+
+# Kotlin
+.kotlin/
+
+# IDE
+.idea/
+
+# Other
+.gemini-clipboard/
+.claude/
+CLAUDE.md
+GEMINI.md
+SMS_RELIABILITY_GUIDE.md
+test_sms_reliability.sh
+*.env

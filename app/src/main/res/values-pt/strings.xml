@@ -1,0 +1,72 @@
+<resources>
+    <!-- App Name -->
+    <string name="app_name">App de Encaminhamento de SMS</string>
+
+    <!-- Main Screen -->
+    <string name="title_sms_forwarder">Encaminhamento de SMS</string>
+    <string name="title_settings">Configurações</string>
+    <string name="cd_back">Voltar</string>
+    <string name="cd_settings">Configurações</string>
+    <string name="cd_add_rule">Adicionar regra</string>
+
+    <!-- Rules Screen -->
+    <string name="rules_empty_title">Ainda não há regras</string>
+    <string name="rules_empty_subtitle">Toque em + para criar sua primeira regra de encaminhamento</string>
+    <string name="rule_delete_title">Excluir regra</string>
+    <string name="rule_delete_message">Tem certeza de que deseja excluir \"%1$s\"? Esta ação não pode ser desfeita.</string>
+    <string name="action_delete">Excluir</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="cd_delete">Excluir</string>
+    <string name="rule_recipients_count">%1$d destinatário</string>
+    <string name="rule_recipients_count_plural">%1$d destinatários</string>
+    <string name="rule_filter_from">De: %1$s</string>
+    <string name="rule_filter_contains">Contém: %1$s</string>
+    <string name="rule_forward_all">Encaminhar todas as mensagens</string>
+
+    <!-- Permissions Dialog -->
+    <string name="permissions_title">Permissões de SMS necessárias</string>
+    <string name="permissions_message">Para encaminhar mensagens SMS automaticamente, este aplicativo precisa das seguintes permissões:</string>
+    <string name="permissions_read_sms">• READ_SMS: Ler mensagens recebidas</string>
+    <string name="permissions_receive_sms">• RECEIVE_SMS: Detectar novas mensagens</string>
+    <string name="permissions_send_sms">• SEND_SMS: Encaminhar via SMS</string>
+    <string name="permissions_privacy_note">Suas mensagens são processadas localmente e encaminhadas apenas de acordo com suas regras. Nenhum dado é enviado para servidores externos.</string>
+    <string name="action_grant_permissions">Conceder permissões</string>
+
+    <!-- Add/Edit Rule Dialog -->
+    <string name="cd_close">Fechar</string>
+    <string name="dialog_add_rule_title">Adicionar regra</string>
+    <string name="dialog_edit_rule_title">Editar regra</string>
+    <string name="rule_name_auto_generated">Nome da regra (gerado automaticamente):</string>
+    <string name="rule_forwarding_mode">Modo de encaminhamento</string>
+    <string name="mode_sms">SMS</string>
+    <string name="rule_recipients">Destinatários</string>
+    <string name="label_phone_numbers">Números de telefone</string>
+    <string name="placeholder_phone_numbers">+1234567890, +9876543210</string>
+    <string name="rule_filters">Filtros</string>
+    <string name="filter_forward_all">Encaminhar todas as mensagens</string>
+    <string name="filter_forward_all_description">Quando ativado, encaminha todos os SMS recebidos sem filtrar</string>
+    <string name="filter_by_sender">Filtrar por remetente</string>
+    <string name="placeholder_sender_filter">+1234567890 ou padrão</string>
+    <string name="hint_sender_filter">Opcional: Encaminhar apenas deste número</string>
+    <string name="filter_by_content">Filtrar por conteúdo</string>
+    <string name="placeholder_content_filter">urgente, reunião, etc.</string>
+    <string name="hint_content_filter">Opcional: Encaminhar apenas mensagens contendo estas palavras-chave</string>
+    <string name="filter_logic">Lógica de filtro</string>
+    <string name="filter_logic_and">E (ambos devem corresponder)</string>
+    <string name="filter_logic_or">OU (qualquer um pode corresponder)</string>
+    <string name="action_save">Salvar</string>
+    <string name="error_recipient_required">Pelo menos um destinatário é necessário</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_about">Sobre</string>
+    <string name="settings_version">Versão</string>
+    <string name="settings_version_value">1.0.0</string>
+    <string name="settings_build">Build</string>
+    <string name="settings_build_value">Debug</string>
+
+    <!-- SMS Forwarding Messages -->
+    <string name="forward_message_header">SMS encaminhado</string>
+    <string name="forward_message_from">De: %1$s</string>
+    <string name="forward_message_time">Hora: %1$s</string>
+    <string name="forward_message_footer">Este SMS foi encaminhado automaticamente por %1$s</string>
+</resources>

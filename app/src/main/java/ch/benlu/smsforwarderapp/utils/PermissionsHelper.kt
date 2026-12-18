@@ -1,0 +1,44 @@
+package ch.benlu.smsforwarderapp.utils
+
+import android.Manifest
+import android.content.Context
+import android.content.pm.PackageManager
+import androidx.core.content.ContextCompat
+
+/**
+ * Helper object for managing SMS permissions.
+ */
+object PermissionsHelper {
+
+    /**
+     * Required SMS permissions for the app to function.
+     */
+    val REQUIRED_SMS_PERMISSIONS = arrayOf(
+        Manifest.permission.RECEIVE_SMS,
+        Manifest.permission.READ_SMS,
+        Manifest.permission.SEND_SMS
+    )
+
+    /**
+     * Checks if all required SMS permissions are granted.
+     */
+    fun hasAllSmsPermissions(context: Context): Boolean {
+        return REQUIRED_SMS_PERMISSIONS.all { permission ->
+            ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
+        }
+    }
+
+    /**
+     * Gets list of permissions that are not yet granted.
+     */
+    fun getMissingPermissions(context: Context): List<String> {
+        return REQUIRED_SMS_PERMISSIONS.filter { permission ->
+            ContextCompat.checkSelfPermission(context, permission) != PackageManager.PERMISSION_GRANTED
+        }
+    }
+
+    /**
+     * User-friendly explanation for why we need SMS permissions.
+     */
+    const val PERMISSION_RATIONALE = "SMS Forwarder needs the following permissions to work:\n\n• READ_SMS: To read incoming SMS messages\n• RECEIVE_SMS: To receive SMS notifications\n• SEND_SMS: To forward messages via SMS\n\nYour messages are processed locally and only forwarded according to your rules. No data is sent to external servers."
+}

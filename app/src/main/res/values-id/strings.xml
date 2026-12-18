@@ -1,0 +1,72 @@
+<resources>
+    <!-- App Name -->
+    <string name="app_name">Aplikasi Penerusan SMS</string>
+
+    <!-- Main Screen -->
+    <string name="title_sms_forwarder">Penerusan SMS</string>
+    <string name="title_settings">Pengaturan</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_settings">Pengaturan</string>
+    <string name="cd_add_rule">Tambah Aturan</string>
+
+    <!-- Rules Screen -->
+    <string name="rules_empty_title">Belum ada aturan</string>
+    <string name="rules_empty_subtitle">Ketuk + untuk membuat aturan penerusan pertama Anda</string>
+    <string name="rule_delete_title">Hapus Aturan</string>
+    <string name="rule_delete_message">Apakah Anda yakin ingin menghapus \"%1$s\"? Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_cancel">Batal</string>
+    <string name="cd_delete">Hapus</string>
+    <string name="rule_recipients_count">%1$d penerima</string>
+    <string name="rule_recipients_count_plural">%1$d penerima</string>
+    <string name="rule_filter_from">Dari: %1$s</string>
+    <string name="rule_filter_contains">Mengandung: %1$s</string>
+    <string name="rule_forward_all">Teruskan semua pesan</string>
+
+    <!-- Permissions Dialog -->
+    <string name="permissions_title">Izin SMS Diperlukan</string>
+    <string name="permissions_message">Untuk meneruskan pesan SMS secara otomatis, aplikasi ini memerlukan izin berikut:</string>
+    <string name="permissions_read_sms">• READ_SMS: Baca pesan masuk</string>
+    <string name="permissions_receive_sms">• RECEIVE_SMS: Deteksi pesan baru</string>
+    <string name="permissions_send_sms">• SEND_SMS: Teruskan melalui SMS</string>
+    <string name="permissions_privacy_note">Pesan Anda diproses secara lokal dan hanya diteruskan sesuai dengan aturan Anda. Tidak ada data yang dikirim ke server eksternal.</string>
+    <string name="action_grant_permissions">Berikan Izin</string>
+
+    <!-- Add/Edit Rule Dialog -->
+    <string name="cd_close">Tutup</string>
+    <string name="dialog_add_rule_title">Tambah Aturan</string>
+    <string name="dialog_edit_rule_title">Edit Aturan</string>
+    <string name="rule_name_auto_generated">Nama aturan (dibuat otomatis):</string>
+    <string name="rule_forwarding_mode">Mode Penerusan</string>
+    <string name="mode_sms">SMS</string>
+    <string name="rule_recipients">Penerima</string>
+    <string name="label_phone_numbers">Nomor Telepon</string>
+    <string name="placeholder_phone_numbers">+1234567890, +9876543210</string>
+    <string name="rule_filters">Filter</string>
+    <string name="filter_forward_all">Teruskan semua pesan</string>
+    <string name="filter_forward_all_description">Saat diaktifkan, meneruskan semua SMS masuk tanpa pemfilteran</string>
+    <string name="filter_by_sender">Filter berdasarkan Pengirim</string>
+    <string name="placeholder_sender_filter">+1234567890 atau pola</string>
+    <string name="hint_sender_filter">Opsional: Hanya teruskan dari nomor ini</string>
+    <string name="filter_by_content">Filter berdasarkan Konten</string>
+    <string name="placeholder_content_filter">mendesak, rapat, dll.</string>
+    <string name="hint_content_filter">Opsional: Hanya teruskan pesan yang berisi kata kunci ini</string>
+    <string name="filter_logic">Logika Filter</string>
+    <string name="filter_logic_and">DAN (keduanya harus cocok)</string>
+    <string name="filter_logic_or">ATAU (salah satu dapat cocok)</string>
+    <string name="action_save">Simpan</string>
+    <string name="error_recipient_required">Setidaknya satu penerima diperlukan</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_about">Tentang</string>
+    <string name="settings_version">Versi</string>
+    <string name="settings_version_value">1.0.0</string>
+    <string name="settings_build">Build</string>
+    <string name="settings_build_value">Debug</string>
+
+    <!-- SMS Forwarding Messages -->
+    <string name="forward_message_header">SMS yang diteruskan</string>
+    <string name="forward_message_from">Dari: %1$s</string>
+    <string name="forward_message_time">Waktu: %1$s</string>
+    <string name="forward_message_footer">SMS ini diteruskan secara otomatis oleh %1$s</string>
+</resources>

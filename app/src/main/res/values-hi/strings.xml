@@ -1,0 +1,72 @@
+<resources>
+    <!-- App Name -->
+    <string name="app_name">SMS फ़ॉरवर्डिंग ऐप</string>
+
+    <!-- Main Screen -->
+    <string name="title_sms_forwarder">SMS फ़ॉरवर्डिंग</string>
+    <string name="title_settings">सेटिंग्स</string>
+    <string name="cd_back">वापस</string>
+    <string name="cd_settings">सेटिंग्स</string>
+    <string name="cd_add_rule">नियम जोड़ें</string>
+
+    <!-- Rules Screen -->
+    <string name="rules_empty_title">अभी तक कोई नियम नहीं</string>
+    <string name="rules_empty_subtitle">अपना पहला फ़ॉरवर्डिंग नियम बनाने के लिए + पर टैप करें</string>
+    <string name="rule_delete_title">नियम हटाएं</string>
+    <string name="rule_delete_message">क्या आप वाकई \"%1$s\" को हटाना चाहते हैं? इस क्रिया को पूर्ववत नहीं किया जा सकता।</string>
+    <string name="action_delete">हटाएं</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="cd_delete">हटाएं</string>
+    <string name="rule_recipients_count">%1$d प्राप्तकर्ता</string>
+    <string name="rule_recipients_count_plural">%1$d प्राप्तकर्ता</string>
+    <string name="rule_filter_from">से: %1$s</string>
+    <string name="rule_filter_contains">शामिल है: %1$s</string>
+    <string name="rule_forward_all">सभी संदेश अग्रेषित करें</string>
+
+    <!-- Permissions Dialog -->
+    <string name="permissions_title">SMS अनुमतियां आवश्यक हैं</string>
+    <string name="permissions_message">SMS संदेशों को स्वचालित रूप से अग्रेषित करने के लिए, इस ऐप को निम्नलिखित अनुमतियों की आवश्यकता है:</string>
+    <string name="permissions_read_sms">• READ_SMS: आने वाले संदेश पढ़ें</string>
+    <string name="permissions_receive_sms">• RECEIVE_SMS: नए संदेशों का पता लगाएं</string>
+    <string name="permissions_send_sms">• SEND_SMS: SMS के माध्यम से अग्रेषित करें</string>
+    <string name="permissions_privacy_note">आपके संदेश स्थानीय रूप से संसाधित किए जाते हैं और केवल आपके नियमों के अनुसार अग्रेषित किए जाते हैं। बाहरी सर्वर पर कोई डेटा नहीं भेजा जाता है।</string>
+    <string name="action_grant_permissions">अनुमतियां दें</string>
+
+    <!-- Add/Edit Rule Dialog -->
+    <string name="cd_close">बंद करें</string>
+    <string name="dialog_add_rule_title">नियम जोड़ें</string>
+    <string name="dialog_edit_rule_title">नियम संपादित करें</string>
+    <string name="rule_name_auto_generated">नियम का नाम (स्वतः-जनित):</string>
+    <string name="rule_forwarding_mode">फ़ॉरवर्डिंग मोड</string>
+    <string name="mode_sms">SMS</string>
+    <string name="rule_recipients">प्राप्तकर्ता</string>
+    <string name="label_phone_numbers">फ़ोन नंबर</string>
+    <string name="placeholder_phone_numbers">+1234567890, +9876543210</string>
+    <string name="rule_filters">फ़िल्टर</string>
+    <string name="filter_forward_all">सभी संदेश अग्रेषित करें</string>
+    <string name="filter_forward_all_description">सक्षम होने पर, सभी आने वाले SMS बिना फ़िल्टर किए अग्रेषित करता है</string>
+    <string name="filter_by_sender">प्रेषक के अनुसार फ़िल्टर करें</string>
+    <string name="placeholder_sender_filter">+1234567890 या पैटर्न</string>
+    <string name="hint_sender_filter">वैकल्पिक: केवल इस नंबर से अग्रेषित करें</string>
+    <string name="filter_by_content">सामग्री के अनुसार फ़िल्टर करें</string>
+    <string name="placeholder_content_filter">तत्काल, बैठक, आदि।</string>
+    <string name="hint_content_filter">वैकल्पिक: केवल इन मुख्यशब्दों वाले संदेश अग्रेषित करें</string>
+    <string name="filter_logic">फ़िल्टर तर्क</string>
+    <string name="filter_logic_and">और (दोनों मेल खाने चाहिए)</string>
+    <string name="filter_logic_or">या (कोई एक मेल खा सकता है)</string>
+    <string name="action_save">सहेजें</string>
+    <string name="error_recipient_required">कम से कम एक प्राप्तकर्ता आवश्यक है</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_about">के बारे में</string>
+    <string name="settings_version">संस्करण</string>
+    <string name="settings_version_value">1.0.0</string>
+    <string name="settings_build">बिल्ड</string>
+    <string name="settings_build_value">Debug</string>
+
+    <!-- SMS Forwarding Messages -->
+    <string name="forward_message_header">अग्रेषित SMS</string>
+    <string name="forward_message_from">से: %1$s</string>
+    <string name="forward_message_time">समय: %1$s</string>
+    <string name="forward_message_footer">यह SMS %1$s द्वारा स्वचालित रूप से फ़ॉरवर्ड किया गया था</string>
+</resources>

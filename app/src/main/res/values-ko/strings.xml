@@ -1,0 +1,72 @@
+<resources>
+    <!-- App Name -->
+    <string name="app_name">SMS 전달 앱</string>
+
+    <!-- Main Screen -->
+    <string name="title_sms_forwarder">SMS 전달</string>
+    <string name="title_settings">설정</string>
+    <string name="cd_back">뒤로</string>
+    <string name="cd_settings">설정</string>
+    <string name="cd_add_rule">규칙 추가</string>
+
+    <!-- Rules Screen -->
+    <string name="rules_empty_title">아직 규칙이 없습니다</string>
+    <string name="rules_empty_subtitle">+ 를 눌러 첫 번째 전달 규칙을 만드세요</string>
+    <string name="rule_delete_title">규칙 삭제</string>
+    <string name="rule_delete_message">"%1$s"을(를) 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.</string>
+    <string name="action_delete">삭제</string>
+    <string name="action_cancel">취소</string>
+    <string name="cd_delete">삭제</string>
+    <string name="rule_recipients_count">%1$d 명의 수신자</string>
+    <string name="rule_recipients_count_plural">%1$d 명의 수신자</string>
+    <string name="rule_filter_from">보낸 사람: %1$s</string>
+    <string name="rule_filter_contains">포함: %1$s</string>
+    <string name="rule_forward_all">모든 메시지 전달</string>
+
+    <!-- Permissions Dialog -->
+    <string name="permissions_title">SMS 권한 필요</string>
+    <string name="permissions_message">SMS 메시지를 자동으로 전달하려면 이 앱에 다음 권한이 필요합니다:</string>
+    <string name="permissions_read_sms">• READ_SMS: 수신 메시지 읽기</string>
+    <string name="permissions_receive_sms">• RECEIVE_SMS: 새 메시지 감지</string>
+    <string name="permissions_send_sms">• SEND_SMS: SMS로 전달</string>
+    <string name="permissions_privacy_note">메시지는 로컬에서 처리되며 규칙에 따라서만 전달됩니다. 외부 서버로 데이터가 전송되지 않습니다.</string>
+    <string name="action_grant_permissions">권한 부여</string>
+
+    <!-- Add/Edit Rule Dialog -->
+    <string name="cd_close">닫기</string>
+    <string name="dialog_add_rule_title">규칙 추가</string>
+    <string name="dialog_edit_rule_title">규칙 편집</string>
+    <string name="rule_name_auto_generated">규칙 이름 (자동 생성):</string>
+    <string name="rule_forwarding_mode">전달 모드</string>
+    <string name="mode_sms">SMS</string>
+    <string name="rule_recipients">수신자</string>
+    <string name="label_phone_numbers">전화번호</string>
+    <string name="placeholder_phone_numbers">+1234567890, +9876543210</string>
+    <string name="rule_filters">필터</string>
+    <string name="filter_forward_all">모든 메시지 전달</string>
+    <string name="filter_forward_all_description">활성화하면 필터링 없이 모든 수신 SMS를 전달합니다</string>
+    <string name="filter_by_sender">보낸 사람별 필터</string>
+    <string name="placeholder_sender_filter">+1234567890 또는 패턴</string>
+    <string name="hint_sender_filter">선택사항: 이 번호에서만 전달</string>
+    <string name="filter_by_content">내용별 필터</string>
+    <string name="placeholder_content_filter">긴급, 회의 등</string>
+    <string name="hint_content_filter">선택사항: 이러한 키워드가 포함된 메시지만 전달</string>
+    <string name="filter_logic">필터 논리</string>
+    <string name="filter_logic_and">AND (둘 다 일치해야 함)</string>
+    <string name="filter_logic_or">OR (하나만 일치하면 됨)</string>
+    <string name="action_save">저장</string>
+    <string name="error_recipient_required">최소 한 명의 수신자가 필요합니다</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_about">정보</string>
+    <string name="settings_version">버전</string>
+    <string name="settings_version_value">1.0.0</string>
+    <string name="settings_build">빌드</string>
+    <string name="settings_build_value">Debug</string>
+
+    <!-- SMS Forwarding Messages -->
+    <string name="forward_message_header">전달된 SMS</string>
+    <string name="forward_message_from">보낸 사람: %1$s</string>
+    <string name="forward_message_time">시간: %1$s</string>
+    <string name="forward_message_footer">이 SMS는 %1$s에 의해 자동으로 전달되었습니다</string>
+</resources>

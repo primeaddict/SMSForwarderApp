@@ -1,0 +1,72 @@
+<resources>
+    <!-- App Name -->
+    <string name="app_name">تطبيق إعادة توجيه الرسائل النصية</string>
+
+    <!-- Main Screen -->
+    <string name="title_sms_forwarder">إعادة توجيه الرسائل النصية</string>
+    <string name="title_settings">الإعدادات</string>
+    <string name="cd_back">رجوع</string>
+    <string name="cd_settings">الإعدادات</string>
+    <string name="cd_add_rule">إضافة قاعدة</string>
+
+    <!-- Rules Screen -->
+    <string name="rules_empty_title">لا توجد قواعد بعد</string>
+    <string name="rules_empty_subtitle">اضغط على + لإنشاء قاعدة إعادة التوجيه الأولى</string>
+    <string name="rule_delete_title">حذف القاعدة</string>
+    <string name="rule_delete_message">هل أنت متأكد من حذف \"%1$s\"؟ لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="cd_delete">حذف</string>
+    <string name="rule_recipients_count">%1$d مستلم</string>
+    <string name="rule_recipients_count_plural">%1$d مستلمون</string>
+    <string name="rule_filter_from">من: %1$s</string>
+    <string name="rule_filter_contains">يحتوي على: %1$s</string>
+    <string name="rule_forward_all">إعادة توجيه جميع الرسائل</string>
+
+    <!-- Permissions Dialog -->
+    <string name="permissions_title">أذونات الرسائل النصية مطلوبة</string>
+    <string name="permissions_message">لإعادة توجيه الرسائل النصية تلقائيًا، يحتاج هذا التطبيق إلى الأذونات التالية:</string>
+    <string name="permissions_read_sms">• READ_SMS: قراءة الرسائل الواردة</string>
+    <string name="permissions_receive_sms">• RECEIVE_SMS: اكتشاف الرسائل الجديدة</string>
+    <string name="permissions_send_sms">• SEND_SMS: إعادة التوجيه عبر الرسائل النصية</string>
+    <string name="permissions_privacy_note">تتم معالجة رسائلك محليًا ويتم إعادة توجيهها فقط وفقًا لقواعدك. لا يتم إرسال أي بيانات إلى خوادم خارجية.</string>
+    <string name="action_grant_permissions">منح الأذونات</string>
+
+    <!-- Add/Edit Rule Dialog -->
+    <string name="cd_close">إغلاق</string>
+    <string name="dialog_add_rule_title">إضافة قاعدة</string>
+    <string name="dialog_edit_rule_title">تحرير القاعدة</string>
+    <string name="rule_name_auto_generated">اسم القاعدة (تم إنشاؤه تلقائيًا):</string>
+    <string name="rule_forwarding_mode">وضع إعادة التوجيه</string>
+    <string name="mode_sms">رسالة نصية</string>
+    <string name="rule_recipients">المستلمون</string>
+    <string name="label_phone_numbers">أرقام الهواتف</string>
+    <string name="placeholder_phone_numbers">+1234567890, +9876543210</string>
+    <string name="rule_filters">الفلاتر</string>
+    <string name="filter_forward_all">إعادة توجيه جميع الرسائل</string>
+    <string name="filter_forward_all_description">عند التمكين، يعيد توجيه جميع الرسائل النصية الواردة دون تصفية</string>
+    <string name="filter_by_sender">التصفية حسب المرسل</string>
+    <string name="placeholder_sender_filter">+1234567890 أو نمط</string>
+    <string name="hint_sender_filter">اختياري: إعادة التوجيه فقط من هذا الرقم</string>
+    <string name="filter_by_content">التصفية حسب المحتوى</string>
+    <string name="placeholder_content_filter">عاجل، اجتماع، إلخ.</string>
+    <string name="hint_content_filter">اختياري: إعادة توجيه الرسائل التي تحتوي على هذه الكلمات الرئيسية فقط</string>
+    <string name="filter_logic">منطق التصفية</string>
+    <string name="filter_logic_and">و (يجب أن يتطابق كلاهما)</string>
+    <string name="filter_logic_or">أو (يمكن أن يتطابق أحدهما)</string>
+    <string name="action_save">حفظ</string>
+    <string name="error_recipient_required">مستلم واحد على الأقل مطلوب</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_about">حول</string>
+    <string name="settings_version">الإصدار</string>
+    <string name="settings_version_value">1.0.0</string>
+    <string name="settings_build">البناء</string>
+    <string name="settings_build_value">Debug</string>
+
+    <!-- SMS Forwarding Messages -->
+    <string name="forward_message_header">رسالة نصية معاد توجيهها</string>
+    <string name="forward_message_from">من: %1$s</string>
+    <string name="forward_message_time">الوقت: %1$s</string>
+    <string name="forward_message_footer">تمت إعادة توجيه رسالة SMS هذه تلقائيًا بواسطة %1$s</string>
+</resources>

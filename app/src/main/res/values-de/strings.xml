@@ -1,0 +1,72 @@
+<resources>
+    <!-- App Name -->
+    <string name="app_name">SMS Weiterleitungs-App</string>
+
+    <!-- Main Screen -->
+    <string name="title_sms_forwarder">SMS Weiterleitung</string>
+    <string name="title_settings">Einstellungen</string>
+    <string name="cd_back">Zurück</string>
+    <string name="cd_settings">Einstellungen</string>
+    <string name="cd_add_rule">Regel hinzufügen</string>
+
+    <!-- Rules Screen -->
+    <string name="rules_empty_title">Noch keine Regeln</string>
+    <string name="rules_empty_subtitle">Tippen Sie auf +, um Ihre erste Weiterleitungsregel zu erstellen</string>
+    <string name="rule_delete_title">Regel löschen</string>
+    <string name="rule_delete_message">Möchten Sie \"%1$s\" wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.</string>
+    <string name="action_delete">Löschen</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="cd_delete">Löschen</string>
+    <string name="rule_recipients_count">%1$d Empfänger</string>
+    <string name="rule_recipients_count_plural">%1$d Empfänger</string>
+    <string name="rule_filter_from">Von: %1$s</string>
+    <string name="rule_filter_contains">Enthält: %1$s</string>
+    <string name="rule_forward_all">Alle Nachrichten weiterleiten</string>
+
+    <!-- Permissions Dialog -->
+    <string name="permissions_title">SMS-Berechtigungen erforderlich</string>
+    <string name="permissions_message">Um SMS-Nachrichten automatisch weiterzuleiten, benötigt diese App die folgenden Berechtigungen:</string>
+    <string name="permissions_read_sms">• READ_SMS: Eingehende Nachrichten lesen</string>
+    <string name="permissions_receive_sms">• RECEIVE_SMS: Neue Nachrichten erkennen</string>
+    <string name="permissions_send_sms">• SEND_SMS: Per SMS weiterleiten</string>
+    <string name="permissions_privacy_note">Ihre Nachrichten werden lokal verarbeitet und nur gemäß Ihren Regeln weitergeleitet. Es werden keine Daten an externe Server gesendet.</string>
+    <string name="action_grant_permissions">Berechtigungen erteilen</string>
+
+    <!-- Add/Edit Rule Dialog -->
+    <string name="cd_close">Schließen</string>
+    <string name="dialog_add_rule_title">Regel hinzufügen</string>
+    <string name="dialog_edit_rule_title">Regel bearbeiten</string>
+    <string name="rule_name_auto_generated">Regelname (automatisch generiert):</string>
+    <string name="rule_forwarding_mode">Weiterleitungsmodus</string>
+    <string name="mode_sms">SMS</string>
+    <string name="rule_recipients">Empfänger</string>
+    <string name="label_phone_numbers">Telefonnummern</string>
+    <string name="placeholder_phone_numbers">+1234567890, +9876543210</string>
+    <string name="rule_filters">Filter</string>
+    <string name="filter_forward_all">Alle Nachrichten weiterleiten</string>
+    <string name="filter_forward_all_description">Wenn aktiviert, werden alle eingehenden SMS ohne Filterung weitergeleitet</string>
+    <string name="filter_by_sender">Nach Absender filtern</string>
+    <string name="placeholder_sender_filter">+1234567890 oder Muster</string>
+    <string name="hint_sender_filter">Optional: Nur von dieser Nummer weiterleiten</string>
+    <string name="filter_by_content">Nach Inhalt filtern</string>
+    <string name="placeholder_content_filter">dringend, Besprechung, usw.</string>
+    <string name="hint_content_filter">Optional: Nur Nachrichten mit diesen Schlüsselwörtern weiterleiten</string>
+    <string name="filter_logic">Filterlogik</string>
+    <string name="filter_logic_and">UND (beide müssen übereinstimmen)</string>
+    <string name="filter_logic_or">ODER (eines kann übereinstimmen)</string>
+    <string name="action_save">Speichern</string>
+    <string name="error_recipient_required">Mindestens ein Empfänger ist erforderlich</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_about">Über</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_version_value">1.0.0</string>
+    <string name="settings_build">Build</string>
+    <string name="settings_build_value">Debug</string>
+
+    <!-- SMS Forwarding Messages -->
+    <string name="forward_message_header">Weitergeleitete SMS</string>
+    <string name="forward_message_from">Von: %1$s</string>
+    <string name="forward_message_time">Zeit: %1$s</string>
+    <string name="forward_message_footer">Diese SMS wurde automatisch von %1$s weitergeleitet</string>
+</resources>
