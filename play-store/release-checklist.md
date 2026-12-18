@@ -20,7 +20,7 @@ $env:ANDROID_HOME = '<path to Android SDK>'
 
 Signing is loaded from the git-ignored `keystore.properties` in the project root (or the `SMSFORWARDER_*` environment variables listed in `README.md`). **Keep the keystore file and its passwords backed up outside this repository.** Losing the upload key means you cannot update the app under the same Play listing without a Play App Signing key reset.
 
-> Note for this machine: drive C: is nearly full; run Gradle with `TEMP`/`TMP` and `-Djava.io.tmpdir` pointed to a drive with free space (for example `T:\openCode\tmp`) so `packageReleaseBundle` can write its temp files.
+> Note: if your drive holding the default temp directory is low on space, run Gradle with `TEMP`/`TMP` and `-Djava.io.tmpdir` pointed to a drive with free space (for example `T:\openCode\tmp`) so `packageReleaseBundle` can write its temp files.
 
 Before each upload, verify:
 
