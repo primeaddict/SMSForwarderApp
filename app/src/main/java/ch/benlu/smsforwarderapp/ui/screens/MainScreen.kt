@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
@@ -43,13 +44,17 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import ch.benlu.smsforwarderapp.R
+import ch.benlu.smsforwarderapp.ui.screens.log.ForwardLogViewModel
+import ch.benlu.smsforwarderapp.ui.screens.log.ForwardingLogScreen
 import ch.benlu.smsforwarderapp.ui.screens.rules.RulesScreen
 import ch.benlu.smsforwarderapp.ui.screens.rules.RulesViewModel
 import ch.benlu.smsforwarderapp.ui.screens.settings.SettingsScreen
 import ch.benlu.smsforwarderapp.ui.screens.settings.SettingsViewModel
+import timber.log.Timber
 
 enum class AppScreen {
     RULES,
+    LOG,
     SETTINGS
 }
 
@@ -77,6 +82,7 @@ fun MainScreen(
     viewModel: MainViewModel = hiltViewModel(),
     rulesViewModel: RulesViewModel = hiltViewModel(),
     settingsViewModel: SettingsViewModel = hiltViewModel(),
+    logViewModel: ForwardLogViewModel = hiltViewModel(),
     onStatusBarStyleChange: (useDarkIcons: Boolean) -> Unit = {}
 ) {
     var currentScreen by rememberSaveable { mutableStateOf(AppScreen.RULES) }
@@ -84,18 +90,40 @@ fun MainScreen(
     // Collect state from ViewModel
     val uiState by viewModel.uiState.collectAsState()
     val hasAcceptedDisclaimer by viewModel.hasAcceptedDisclaimer.collectAsState()
+    val logEntries by logViewModel.entries.collectAsState()
 
     // Settings state
     val isBackgroundServiceEnabled by settingsViewModel.isBackgroundServiceEnabled.collectAsState()
     val isBatteryOptimizationIgnored by settingsViewModel.isBatteryOptimizationIgnored.collectAsState()
+    val isRcsNotificationForwardingEnabled by settingsViewModel.isRcsNotificationForwardingEnabled.collectAsState()
+    val isNotificationAccessGranted by settingsViewModel.isNotificationAccessGranted.collectAsState()
     val context = LocalContext.current
 
-    // Refresh battery optimization status when returning from system settings
+    val reliabilityMessage = when {
+        !isBatteryOptimizationIgnored && !isBackgroundServiceEnabled ->
+            stringResource(R.string.reliability_banner_battery_and_service)
+        !isBatteryOptimizationIgnored ->
+            stringResource(R.string.reliability_banner_battery)
+        !isBackgroundServiceEnabled ->
+            stringResource(R.string.reliability_banner_service)
+        else -> null
+    }
+
+    val openNotificationAccessSettings = {
+        try {
+            context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+        } catch (e: Exception) {
+            Timber.e(e, "Unable to open Notification access settings")
+        }
+    }
+
+    // Refresh battery optimization and notification access status when returning from system settings
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 settingsViewModel.refreshBatteryOptimizationStatus()
+                settingsViewModel.refreshNotificationAccessStatus()
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -129,8 +157,8 @@ fun MainScreen(
         return // Don't render the rest of the UI until disclaimer is accepted
     }
 
-    // Handle back button press in Settings screen
-    BackHandler(enabled = currentScreen == AppScreen.SETTINGS) {
+    // Handle back button press on secondary screens
+    BackHandler(enabled = currentScreen != AppScreen.RULES) {
         currentScreen = AppScreen.RULES
     }
 
@@ -159,12 +187,13 @@ fun MainScreen(
                         Text(
                             when (currentScreen) {
                                 AppScreen.RULES -> stringResource(R.string.title_sms_forwarder)
+                                AppScreen.LOG -> stringResource(R.string.title_forwarding_log)
                                 AppScreen.SETTINGS -> stringResource(R.string.title_settings)
                             }
                         )
                     },
                     navigationIcon = {
-                        if (currentScreen == AppScreen.SETTINGS) {
+                        if (currentScreen != AppScreen.RULES) {
                             IconButton(onClick = { currentScreen = AppScreen.RULES }) {
                                 Icon(
                                     imageVector = Icons.Default.ArrowBack,
@@ -175,6 +204,12 @@ fun MainScreen(
                     },
                     actions = {
                         if (currentScreen == AppScreen.RULES) {
+                            IconButton(onClick = { currentScreen = AppScreen.LOG }) {
+                                Icon(
+                                    imageVector = Icons.Default.History,
+                                    contentDescription = stringResource(R.string.cd_history)
+                                )
+                            }
                             IconButton(onClick = { currentScreen = AppScreen.SETTINGS }) {
                                 Icon(
                                     imageVector = Icons.Default.Settings,
@@ -208,12 +243,21 @@ fun MainScreen(
         when (currentScreen) {
             AppScreen.RULES -> RulesScreen(
                 modifier = Modifier.padding(paddingValues),
-                viewModel = rulesViewModel
+                viewModel = rulesViewModel,
+                reliabilityMessage = reliabilityMessage,
+                onOpenReliabilitySettings = { currentScreen = AppScreen.SETTINGS }
+            )
+            AppScreen.LOG -> ForwardingLogScreen(
+                modifier = Modifier.padding(paddingValues),
+                entries = logEntries,
+                onClearLogs = { logViewModel.clearLogs() }
             )
             AppScreen.SETTINGS -> SettingsScreen(
                 modifier = Modifier.padding(paddingValues),
                 isBackgroundServiceEnabled = isBackgroundServiceEnabled,
                 isBatteryOptimizationIgnored = isBatteryOptimizationIgnored,
+                isRcsNotificationForwardingEnabled = isRcsNotificationForwardingEnabled,
+                isNotificationAccessGranted = isNotificationAccessGranted,
                 onBackgroundServiceToggle = { enabled ->
                     settingsViewModel.setBackgroundServiceEnabled(enabled)
                 },
@@ -223,6 +267,14 @@ fun MainScreen(
                         Uri.parse("package:${context.packageName}")
                     )
                     context.startActivity(intent)
+                },
+                onRcsNotificationForwardingToggle = { enabled ->
+                    if (!settingsViewModel.setRcsNotificationForwardingEnabled(enabled)) {
+                        openNotificationAccessSettings()
+                    }
+                },
+                onRequestNotificationAccess = {
+                    openNotificationAccessSettings()
                 },
                 onViewDisclaimer = {
                     viewModel.showDisclaimerFromSettings()

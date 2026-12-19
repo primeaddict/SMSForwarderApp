@@ -2,12 +2,13 @@
 
 Play requires **2–8 phone screenshots**, 16:9 or 9:16, each side between 320 px and 3840 px. Capture them on a real device from the release or debug build; the screens must reflect the actual app UI.
 
-## Recommended set (4 screenshots)
+## Recommended set (5 screenshots)
 
-1. **Rules list** with one enabled demo rule, e.g. `Forward all to +15551234567 (SMS)`.
-2. **Add Rule dialog** showing recipient field(s), SMS mode, and the filter section (with Forward all off and a demo sender/content filter if you want to show filters).
-3. **Settings** screen showing Background Service, Battery Optimization, and About.
-4. **Permission rationale** dialog or **Terms & Privacy** screen.
+1. **Rules list** with one enabled demo rule, e.g. `Forward all to +15551234567 (SMS)` (and the reliability banner if battery optimization is off).
+2. **Add Rule dialog** showing recipient field(s), SMS mode, and the filter section with Forward all off, sender/content match options, and the exclusion field.
+3. **Forwarding Log** showing a demo "Sent" entry (sample message such as `Your verification code is 123456`) with source SMS and recipient `+15551234567`.
+4. **Settings** screen showing Background Service, Battery Optimization, the optional Messaging App Notifications (RCS) section, and About.
+5. **Permission rationale** dialog or **Terms & Privacy** screen.
 
 ## Rules for safe screenshots
 

@@ -67,14 +67,16 @@
 
   <h2>Features</h2>
   <ul>
-    <li><strong>Rule-based SMS forwarding</strong> — forward all messages, or filter by sender, content keywords, or both.</li>
+    <li><strong>Rule-based SMS forwarding</strong> — forward all messages, or filter by sender and message content. Filters are case-insensitive (<code>otp</code> matches <code>OTP</code>) and support contains, exact match, whole word, starts with, ends with, or regular expressions, plus "never forward if contains" exclusions and AND/OR logic.</li>
     <li><strong>Multiple recipients</strong> — forward each matching message to one or more phone numbers.</li>
-    <li><strong>Background reliability</strong> — optional foreground monitoring service, restart on boot, and battery optimization exemption.</li>
-    <li><strong>Private by design</strong> — no <code>INTERNET</code> permission, no accounts, no analytics, no ads; rules stay on your device.</li>
+    <li><strong>Forwarding log</strong> — see which messages were forwarded, to whom, from which rule, and whether the send succeeded. Stored only on your device (latest 200 entries), and clearable anytime.</li>
+    <li><strong>Optional notification-based RCS forwarding</strong> — off by default. With your permission (Notification access), reads notifications from supported messaging apps such as Google Messages and forwards matching messages as SMS.</li>
+    <li><strong>Background reliability</strong> — optional foreground monitoring service, restart on boot, battery optimization exemption, and immediate processing when a message arrives.</li>
+    <li><strong>Private by design</strong> — no <code>INTERNET</code> permission, no accounts, no analytics, no ads; rules, logs, and deduplication data stay on your device.</li>
   </ul>
 
-  <h2>Important: SMS Only</h2>
-  <p>This app forwards <strong>SMS only</strong>. RCS chats, iMessage, WhatsApp, and other internet-based messages are not SMS and cannot be forwarded. On Google Messages, long-press send and choose <strong>Send as SMS</strong> when testing.</p>
+  <h2>Important: How Forwarding Works</h2>
+  <p>The app forwards <strong>SMS</strong> using Android's standard SMS APIs. RCS chats, iMessage, WhatsApp, and other internet-based messages are not SMS and are not delivered to the app by Android. If RCS chat is on in Google Messages, you can optionally enable <strong>Forward messaging notifications (RCS)</strong> in Settings and grant Notification access: the app then reads message notifications from supported messaging apps and forwards matching copies as SMS. This feature is off by default and best-effort — it only sees what the messaging app shows in its notification. For SMS testing, long-press send in Google Messages and choose <strong>Send as SMS</strong>.</p>
 
   <h2>Links</h2>
   <div class="buttons">

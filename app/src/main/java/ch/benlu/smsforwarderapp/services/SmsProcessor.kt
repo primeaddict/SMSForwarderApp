@@ -2,9 +2,11 @@ package ch.benlu.smsforwarderapp.services
 
 import android.content.Context
 import ch.benlu.smsforwarderapp.R
-import ch.benlu.smsforwarderapp.data.model.FilterLogic
-import ch.benlu.smsforwarderapp.data.model.ForwardingMode
+import ch.benlu.smsforwarderapp.data.model.ForwardLogEntry
+import ch.benlu.smsforwarderapp.data.model.MessageSource
 import ch.benlu.smsforwarderapp.data.model.Rule
+import ch.benlu.smsforwarderapp.data.model.RuleMatcher
+import ch.benlu.smsforwarderapp.data.repository.ForwardLogRepository
 import ch.benlu.smsforwarderapp.data.repository.RuleRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.first
@@ -16,25 +18,34 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Processes incoming SMS messages and evaluates them against active forwarding rules.
- * Only SMS forwarding is supported after simplification.
+ * Processes incoming SMS messages (and optional notification-derived messages) and
+ * evaluates them against active forwarding rules.
+ * Forward copies are always sent as SMS.
  */
 @Singleton
 class SmsProcessor @Inject constructor(
     @ApplicationContext private val context: Context,
     private val ruleRepository: RuleRepository,
+    private val forwardLogRepository: ForwardLogRepository,
     private val smsForwarderService: SmsForwarderService,
     private val notificationHelper: ForwardingNotificationHelper
 ) {
 
-    private val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault())
+    // SimpleDateFormat is not thread-safe, so create one per format call.
+    private fun formatTime(timestamp: Long): String =
+        SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date(timestamp))
 
     /**
-     * Process an incoming SMS message.
-     * Evaluates the message against all enabled rules and forwards if matches.
+     * Process an incoming message.
+     * Evaluates the message against all enabled rules and forwards if it matches.
      */
-    suspend fun processSms(sender: String, body: String, timestamp: Long) {
-        Timber.d("Processing SMS from $sender")
+    suspend fun processSms(
+        sender: String,
+        body: String,
+        timestamp: Long,
+        source: MessageSource = MessageSource.SMS
+    ) {
+        Timber.d("Processing $source message")
 
         // Get all enabled rules
         val rules = ruleRepository.getEnabledRules().first()
@@ -48,54 +59,17 @@ class SmsProcessor @Inject constructor(
         rules.forEach { rule ->
             if (evaluateRule(rule, sender, body)) {
                 Timber.d("Rule '${rule.name}' matched, forwarding...")
-                forwardMessage(rule, sender, body, timestamp)
+                forwardMessage(rule, sender, body, timestamp, source)
             }
         }
     }
 
     /**
-     * Evaluates if an SMS matches a rule's criteria.
+     * Evaluates if a message matches a rule's criteria (case-insensitive matching,
+     * configurable sender/content match types, optional content exclusions).
      */
-    private fun evaluateRule(rule: Rule, sender: String, body: String): Boolean {
-        // If filterAllMessages is true, always match
-        if (rule.filterAllMessages) {
-            return true
-        }
-
-        val senderMatches = rule.filterBySender?.let { pattern ->
-            matchesSender(sender, pattern)
-        } ?: true  // If no sender filter, consider it a match
-
-        val contentMatches = rule.filterByContent?.let { keywords ->
-            matchesContent(body, keywords)
-        } ?: true  // If no content filter, consider it a match
-
-        // Apply filter logic
-        return when (rule.filterLogic) {
-            FilterLogic.AND -> senderMatches && contentMatches
-            FilterLogic.OR -> senderMatches || contentMatches
-        }
-    }
-
-    /**
-     * Checks if sender matches the pattern.
-     * Supports exact match or contains logic.
-     */
-    private fun matchesSender(sender: String, pattern: String): Boolean {
-        return sender.contains(pattern, ignoreCase = true) ||
-                sender.replace(Regex("[^0-9+]"), "") == pattern.replace(Regex("[^0-9+]"), "")
-    }
-
-    /**
-     * Checks if message body contains any of the keywords.
-     * Keywords are separated by commas.
-     */
-    private fun matchesContent(body: String, keywords: String): Boolean {
-        val keywordList = keywords.split(",").map { it.trim() }.filter { it.isNotBlank() }
-        return keywordList.any { keyword ->
-            body.contains(keyword, ignoreCase = true)
-        }
-    }
+    private fun evaluateRule(rule: Rule, sender: String, body: String): Boolean =
+        RuleMatcher.matches(rule, sender, body)
 
     /**
      * Forwards the message according to the rule's forwarding mode.
@@ -105,7 +79,8 @@ class SmsProcessor @Inject constructor(
         rule: Rule,
         sender: String,
         body: String,
-        timestamp: Long
+        timestamp: Long,
+        source: MessageSource
     ) {
         val message = buildForwardMessage(sender, body, timestamp)
         val errors = mutableListOf<String>()
@@ -120,6 +95,8 @@ class SmsProcessor @Inject constructor(
                 errors.add(result.message)
             }
         }
+
+        recordForwardLog(rule, sender, body, timestamp, source, errors)
 
         val modeName = context.getString(R.string.mode_sms)
 
@@ -140,6 +117,46 @@ class SmsProcessor @Inject constructor(
     }
 
     /**
+     * Saves a bounded local history entry for each forwarding attempt. This runs after
+     * the SMS send calls, so it does not delay forwarding.
+     */
+    private suspend fun recordForwardLog(
+        rule: Rule,
+        sender: String,
+        body: String,
+        timestamp: Long,
+        source: MessageSource,
+        errors: List<String>
+    ) {
+        try {
+            forwardLogRepository.add(
+                ForwardLogEntry(
+                    messageTimestamp = timestamp,
+                    sender = sender,
+                    messagePreview = buildMessagePreview(body),
+                    ruleName = rule.name,
+                    recipients = rule.recipients,
+                    source = source,
+                    success = errors.isEmpty(),
+                    errorMessage = errors.takeIf { it.isNotEmpty() }?.joinToString("; ")
+                )
+            )
+        } catch (e: Exception) {
+            // Logging must never break forwarding.
+            Timber.e(e, "Failed to record forwarding history entry")
+        }
+    }
+
+    private fun buildMessagePreview(body: String): String {
+        val normalized = body.trim().replace(Regex("\\s+"), " ")
+        return if (normalized.length <= MAX_LOG_PREVIEW_CHARS) {
+            normalized
+        } else {
+            normalized.take(MAX_LOG_PREVIEW_CHARS - 1) + "…"
+        }
+    }
+
+    /**
      * Builds the forwarded message with original sender info.
      */
     private fun buildForwardMessage(sender: String, body: String, timestamp: Long): String {
@@ -147,12 +164,16 @@ class SmsProcessor @Inject constructor(
         return buildString {
             appendLine(context.getString(R.string.forward_message_header))
             appendLine(context.getString(R.string.forward_message_from, sender))
-            appendLine(context.getString(R.string.forward_message_time, dateFormat.format(Date(timestamp))))
+            appendLine(context.getString(R.string.forward_message_time, formatTime(timestamp)))
             appendLine()
             appendLine(body)
             appendLine()
             appendLine("---")
             appendLine(context.getString(R.string.forward_message_footer, appName))
         }
+    }
+
+    companion object {
+        private const val MAX_LOG_PREVIEW_CHARS = 200
     }
 }

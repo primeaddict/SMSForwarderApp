@@ -10,25 +10,35 @@
 
 ## Features
 
-### Rule-Based SMS Forwarding
-- Create custom forwarding rules with flexible conditions:
-  - **Forward all**: Forward every incoming SMS
-  - **Sender-based**: Forward messages from specific phone numbers
-  - **Content-based**: Forward messages containing specific keywords or phrases
+### Rule-Based Forwarding
+- Create custom forwarding rules with flexible, case-insensitive conditions:
+  - **Forward all**: Forward every incoming message
+  - **Sender-based**: Filter by sender phone number or contact name (contains, exact, starts with, ends with, or regex)
+  - **Content-based**: Filter by message keywords or phrases (contains, exact message, whole word, starts with, ends with, or regex) — `otp` matches `OTP`, `Otp`, and `Your OTP is 123456`
+  - **Never forward if contains**: Optional comma-separated exclusion keywords
   - **Combined conditions**: AND/OR logic for sender and content filters
-- Forward to one or more phone numbers
+- Forward to one or more phone numbers (forwarded copies are always sent as SMS)
 - Enable/disable rules individually with a toggle
+- **Forwarding Log**: See recently forwarded messages with sender, rule, recipients, source (SMS or notification), and send status. Stored only on-device (latest 200 entries) and clearable anytime.
+
+### Optional Notification-Based RCS Forwarding (Off by Default)
+- Optional, off-by-default support for messages that arrive only as notifications (for example RCS chats in Google Messages), using Android's Notification access
+- Only reads notifications from supported messaging apps (Google Messages, Samsung Messages, AOSP Messaging/MMS); other apps' notifications are ignored
+- Requires you to grant Notification access in system settings; turns off automatically if access is revoked
+- Best-effort: it only sees what the messaging app shows in its notification, senders may appear as contact names, and grouped/long notifications are deduplicated
 
 ### Background Reliability
+- Messages are processed immediately when the SMS broadcast arrives (no WorkManager scheduling delay while idle)
 - Optional foreground service to keep forwarding active even when the app is closed
 - Automatic restart on device boot
 - Battery optimization exemption request for unrestricted background usage
+- In-app banner on the Rules screen if battery optimization is on or the background service is off
 
 ### Privacy & Security
-- All data stored locally on device
+- All data (rules, forwarding log, deduplication fingerprints) stored locally on device
 - No `INTERNET` permission — the app cannot access the network
 - No analytics, telemetry, cloud sync, or third-party services
-- SMS messages are only forwarded to phone numbers you configure, using your mobile carrier's SMS service
+- Messages are only forwarded to phone numbers you configure, using your mobile carrier's SMS service
 
 ## Requirements
 
@@ -36,6 +46,7 @@
 - SMS permissions (`RECEIVE_SMS`, `SEND_SMS`)
 - Notification permission (Android 13+, for foreground service and forwarding status)
 - Optional: battery optimization exemption for reliable background operation
+- Optional: Notification access (special access in system settings) for notification-based RCS forwarding
 
 ## Setup
 
@@ -43,17 +54,19 @@
 2. Grant SMS permissions when prompted
 3. Create forwarding rules with the **+** button
 4. Optionally enable **Keep app running** and battery optimization exemption in **Settings** for maximum reliability
+5. Optionally enable **Forward messaging notifications (RCS)** in **Settings** and grant Notification access if you want notifications from supported messaging apps forwarded
 
-## SMS Only (No RCS, iMessage, or WhatsApp)
+## SMS and RCS Notes
 
-This app forwards **SMS only**. Android does not deliver RCS chats, iMessage, WhatsApp, or other internet-based messages as SMS, so no third-party app can receive or forward them.
+This app forwards messages by sending them as **SMS**. Android does not deliver RCS chats, iMessage, WhatsApp, or other internet-based messages to third-party apps through SMS APIs.
 
 If test messages are not being forwarded:
 
-- **Google Messages:** RCS chat is on by default. Long-press the send button and choose **Send as SMS**, or turn off RCS chats in Google Messages settings (your carrier must support SMS fallback).
+- **Google Messages:** RCS chat is on by default. Long-press the send button and choose **Send as SMS**, or turn off RCS chats in Google Messages settings (your carrier must support SMS fallback). Alternatively, enable the optional **Forward messaging notifications (RCS)** toggle in the app's Settings and grant Notification access — the app will then read message notifications from supported messaging apps (best-effort).
 - **iPhone senders:** Ask them to turn off iMessage or send the message as SMS/text (green bubble).
-- **Verify the app state:** Check that SMS permissions are granted, at least one rule is enabled, and **Keep app running** plus battery optimization exemption are on in Settings.
-- **Check forwarding confirmations:** Successful forwards post a "SMS Forwarded" notification, which is a quick way to confirm the rule matched. Standard carrier SMS delivery can still take a few seconds.
+- **Verify the app state:** Check that SMS permissions are granted, at least one rule is enabled, and follow the reliability banner on the Rules screen (battery optimization exemption and **Keep app running**).
+- **Check forwarding confirmations:** Successful forwards post a "SMS Forwarded" notification and appear in the in-app **Forwarding Log** (history icon in the top bar). Standard carrier SMS delivery can still take a few seconds.
+- **Delayed forwarding when the phone is idle:** The app now processes incoming SMS immediately in the `SMS_RECEIVED` broadcast (SMS broadcasts are allowed during Doze), so forwarding should not wait until the phone becomes active. If your device's manufacturer still delays background work, allow unrestricted battery usage and enable **Keep app running** when prompted by the banner.
 
 ## Android 17 Readiness & Roadmap
 

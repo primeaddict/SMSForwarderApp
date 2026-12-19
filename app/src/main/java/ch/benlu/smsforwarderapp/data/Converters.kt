@@ -1,8 +1,10 @@
 package ch.benlu.smsforwarderapp.data
 
 import androidx.room.TypeConverter
+import ch.benlu.smsforwarderapp.data.model.ContentMatchType
 import ch.benlu.smsforwarderapp.data.model.FilterLogic
 import ch.benlu.smsforwarderapp.data.model.ForwardingMode
+import ch.benlu.smsforwarderapp.data.model.SenderMatchType
 import org.json.JSONArray
 
 /**
@@ -36,6 +38,26 @@ class Converters {
         } catch (e: IllegalArgumentException) {
             FilterLogic.AND
         }
+    }
+
+    @TypeConverter
+    fun fromSenderMatchType(value: SenderMatchType): String = value.name
+
+    @TypeConverter
+    fun toSenderMatchType(value: String): SenderMatchType = try {
+        SenderMatchType.valueOf(value)
+    } catch (e: IllegalArgumentException) {
+        SenderMatchType.CONTAINS
+    }
+
+    @TypeConverter
+    fun fromContentMatchType(value: ContentMatchType): String = value.name
+
+    @TypeConverter
+    fun toContentMatchType(value: String): ContentMatchType = try {
+        ContentMatchType.valueOf(value)
+    } catch (e: IllegalArgumentException) {
+        ContentMatchType.CONTAINS
     }
 
     @TypeConverter

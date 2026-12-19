@@ -6,6 +6,11 @@
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.SEND_SMS" />
 
+    <!-- SMS requires telephony hardware (e.g., filters out Wi-Fi-only devices without SMS) -->
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="true" />
+
     <!-- Boot permission to initialize after device restart -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
@@ -59,7 +64,7 @@
             android:enabled="true"
             android:exported="true"
             android:permission="android.permission.BROADCAST_SMS">
-            <intent-filter>
+            <intent-filter android:priority="999">
                 <action android:name="android.provider.Telephony.SMS_RECEIVED" />
             </intent-filter>
         </receiver>
@@ -75,7 +80,7 @@
             </intent-filter>
         </receiver>
 
-        <!-- Optional Foreground Service for maximum reliability -->
+        <!-- Optional foreground service for maximum reliability -->
         <service
             android:name=".services.SmsMonitoringService"
             android:enabled="true"
@@ -84,6 +89,19 @@
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="SMS monitoring and forwarding" />
+        </service>
+
+        <!-- Optional notification listener for messaging-app notifications (e.g. RCS).
+             Off by default; bound by the system only after the user grants Notification access. -->
+        <service
+            android:name=".services.NotificationForwardingService"
+            android:enabled="true"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
         </service>
     </application>
 

@@ -21,6 +21,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Message
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -52,9 +53,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import ch.benlu.smsforwarderapp.R
+import ch.benlu.smsforwarderapp.data.model.ContentMatchType
 import ch.benlu.smsforwarderapp.data.model.FilterLogic
 import ch.benlu.smsforwarderapp.data.model.ForwardingMode
 import ch.benlu.smsforwarderapp.data.model.Rule
+import ch.benlu.smsforwarderapp.data.model.SenderMatchType
 import ch.benlu.smsforwarderapp.ui.ThemePreview
 import ch.benlu.smsforwarderapp.ui.theme.SMSForwarderAppTheme
 import ch.benlu.smsforwarderapp.utils.PermissionsHelper
@@ -68,7 +71,9 @@ import timber.log.Timber
 fun RulesScreen(
     modifier: Modifier = Modifier,
     viewModel: RulesViewModel = hiltViewModel(),
-    onAddRuleClick: () -> Unit = {}
+    onAddRuleClick: () -> Unit = {},
+    reliabilityMessage: String? = null,
+    onOpenReliabilitySettings: () -> Unit = {}
 ) {
     val rules by viewModel.rules.collectAsState()
     val uiState by viewModel.uiState.collectAsState()
@@ -104,7 +109,9 @@ fun RulesScreen(
         rules = rules,
         onToggleEnabled = { rule -> viewModel.toggleRuleEnabled(rule) },
         onRuleClick = { rule -> viewModel.showEditRuleDialog(rule) },
-        onDeleteClick = { rule -> viewModel.showDeleteRuleDialog(rule) }
+        onDeleteClick = { rule -> viewModel.showDeleteRuleDialog(rule) },
+        reliabilityMessage = reliabilityMessage,
+        onOpenReliabilitySettings = onOpenReliabilitySettings
     )
 
     // Add/Edit Rule Dialog
@@ -226,42 +233,98 @@ fun RulesScreenContent(
     onToggleEnabled: (Rule) -> Unit,
     onRuleClick: (Rule) -> Unit,
     onDeleteClick: (Rule) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    reliabilityMessage: String? = null,
+    onOpenReliabilitySettings: () -> Unit = {}
 ) {
-    Box(modifier = modifier.fillMaxSize()) {
-        if (rules.isEmpty()) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(32.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
-            ) {
-                Text(
-                    text = stringResource(R.string.rules_empty_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = stringResource(R.string.rules_empty_subtitle),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        } else {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(vertical = 8.dp)
-            ) {
-                items(rules, key = { it.id }) { rule ->
-                    RuleItem(
-                        rule = rule,
-                        onToggleEnabled = { onToggleEnabled(rule) },
-                        onClick = { onRuleClick(rule) },
-                        onDelete = { onDeleteClick(rule) }
+    Column(modifier = modifier.fillMaxSize()) {
+        if (reliabilityMessage != null) {
+            ReliabilityBanner(
+                message = reliabilityMessage,
+                onOpenSettings = onOpenReliabilitySettings
+            )
+        }
+
+        Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            if (rules.isEmpty()) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(32.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Text(
+                        text = stringResource(R.string.rules_empty_title),
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = stringResource(R.string.rules_empty_subtitle),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
+            } else {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(vertical = 8.dp)
+                ) {
+                    items(rules, key = { it.id }) { rule ->
+                        RuleItem(
+                            rule = rule,
+                            onToggleEnabled = { onToggleEnabled(rule) },
+                            onClick = { onRuleClick(rule) },
+                            onDelete = { onDeleteClick(rule) }
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReliabilityBanner(
+    message: String,
+    onOpenSettings: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.tertiaryContainer
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Warning,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onTertiaryContainer
+                )
+                Text(
+                    text = stringResource(R.string.reliability_banner_title),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onTertiaryContainer
+                )
+            }
+            Text(
+                text = message,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onTertiaryContainer
+            )
+            TextButton(onClick = onOpenSettings) {
+                Text(stringResource(R.string.action_open_settings))
             }
         }
     }
@@ -348,12 +411,30 @@ private fun RuleItem(
                         stringResource(R.string.rule_forward_all)
                     } else {
                         buildString {
-                            if (rule.filterBySender != null) {
+                            if (!rule.filterBySender.isNullOrBlank()) {
                                 append(stringResource(R.string.rule_filter_from, rule.filterBySender))
+                                if (rule.filterBySenderMatchType != SenderMatchType.CONTAINS) {
+                                    append(" (")
+                                    append(stringResource(senderMatchTypeLabel(rule.filterBySenderMatchType)))
+                                    append(")")
+                                }
                             }
-                            if (rule.filterByContent != null) {
+                            if (!rule.filterByContent.isNullOrBlank()) {
                                 if (isNotEmpty()) append(" ${rule.filterLogic.name} ")
-                                append(stringResource(R.string.rule_filter_contains, rule.filterByContent))
+                                val contentLabel = if (rule.filterByContentMatchType == ContentMatchType.CONTAINS) {
+                                    stringResource(R.string.rule_filter_contains, rule.filterByContent)
+                                } else {
+                                    stringResource(
+                                        R.string.rule_filter_content_match,
+                                        rule.filterByContent,
+                                        stringResource(contentMatchTypeLabel(rule.filterByContentMatchType))
+                                    )
+                                }
+                                append(contentLabel)
+                            }
+                            if (!rule.excludeContent.isNullOrBlank()) {
+                                if (isNotEmpty()) append(" ")
+                                append(stringResource(R.string.rule_filter_exclude, rule.excludeContent))
                             }
                         }
                     },
@@ -394,6 +475,23 @@ private fun RuleItem(
         }
         }
     }
+}
+
+private fun senderMatchTypeLabel(type: SenderMatchType): Int = when (type) {
+    SenderMatchType.CONTAINS -> R.string.match_sender_contains
+    SenderMatchType.EXACT -> R.string.match_sender_exact
+    SenderMatchType.STARTS_WITH -> R.string.match_sender_starts_with
+    SenderMatchType.ENDS_WITH -> R.string.match_sender_ends_with
+    SenderMatchType.REGEX -> R.string.match_sender_regex
+}
+
+private fun contentMatchTypeLabel(type: ContentMatchType): Int = when (type) {
+    ContentMatchType.CONTAINS -> R.string.match_content_contains
+    ContentMatchType.EXACT_MESSAGE -> R.string.match_content_exact
+    ContentMatchType.WHOLE_WORD -> R.string.match_content_whole_word
+    ContentMatchType.STARTS_WITH -> R.string.match_content_starts_with
+    ContentMatchType.ENDS_WITH -> R.string.match_content_ends_with
+    ContentMatchType.REGEX -> R.string.match_content_regex
 }
 
 // ========== Previews ==========

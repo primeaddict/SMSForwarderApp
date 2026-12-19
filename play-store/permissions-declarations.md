@@ -24,9 +24,9 @@ Why each permission is necessary:
 - RECEIVE_SMS: Receives incoming SMS content delivered by Android in the SMS_RECEIVED broadcast so the app can test it against the user's rules (sender, content, or all messages). The app does not request READ_SMS and never reads the SMS inbox or message history.
 - SEND_SMS: Sends a forwarding SMS copy, via SmsManager and the user's mobile carrier, to the recipient phone number(s) the user entered.
 
-User control and disclosure: Rules are created, edited, disabled, and deleted by the user. Before saving the first rule the app displays a permission rationale explaining that SMS permissions are required to receive and forward messages, then requests the runtime permissions. The in-app Terms & Privacy notice and the Play listing prominently state that the app forwards SMS only.
+User control and disclosure: Rules are created, edited, disabled, and deleted by the user. Before saving the first rule the app displays a permission rationale explaining that SMS permissions are required to receive and forward messages, then requests the runtime permissions. The in-app Terms & Privacy notice and the Play listing explain how forwarding works, including that copies are always sent as SMS and that optional notification-based RCS forwarding is off by default.
 
-Privacy: The app has no INTERNET permission, no servers, no accounts, no analytics, and no ads. SMS content is processed locally only for rule matching and is not stored or shared. Forwarding is a user-directed SMS action sent through the user's carrier to the user's chosen numbers.
+Privacy: The app has no INTERNET permission, no servers, no accounts, no analytics, and no ads. Message content is processed locally only for rule matching. Rules and the latest 200 forwarding-log entries (sender, short preview, rule name, recipients, time, source, status) are stored only in the app's private local database; the log is user-visible and clearable at any time. Forwarding is a user-directed SMS action sent through the user's carrier to the user's chosen numbers.
 
 No alternative: There is no alternative API that can receive SMS broadcasts and send SMS messages for user-defined forwarding rules.
 ```
@@ -39,7 +39,9 @@ No login or account is required; all features are available on first launch afte
 2. Grant SMS permissions (RECEIVE_SMS, SEND_SMS) and notification permission when prompted while creating a rule.
 3. Tap +, enter a recipient phone number, leave "Forward all messages" on, and save.
 4. Send a real SMS (not an RCS chat) to the device's SIM number, or use a second device / adb to send an SMS. In Google Messages, RCS chats are not SMS; long-press the send button and choose "Send as SMS".
-5. The message is forwarded via the carrier and a "SMS Forwarded" notification is posted. A forwarding/status log is available in logcat (debug builds) and in the notification shade.
+5. The message is forwarded via the carrier immediately when the SMS broadcast arrives, and a "SMS Forwarded" notification is posted. The in-app Forwarding Log (history icon in the top bar on the Rules screen) shows the entry with sender, rule, recipients, source (SMS or RCS/notification), and Sent/Failed status.
+6. Optional filter check: edit the rule, turn off "Forward all messages", enter a content filter such as "otp" and choose a match type (Contains, Exact message, Whole word, Starts with, Ends with, or Regex). Send an SMS containing "Your OTP is 123456" — matching is case-insensitive, so "otp" matches "OTP". An optional "Never forward if contains" field excludes messages containing listed words.
+7. Optional notification-based RCS forwarding (off by default): in Settings, enable "Forward messaging notifications (RCS)" and grant Notification access in Android system settings. Notifications from supported messaging apps (Google Messages, Samsung Messages, AOSP Messaging/MMS) are then read and matching messages are forwarded as SMS. This is best-effort and ignores all other apps' notifications.
 ```
 
 **Policy note:** SMS forwarding is reviewed under the SMS/Call Log policy exception list. If the declaration is rejected, options are: (a) resubmit with additional detail under Device automation, (b) implement the planned `ROLE_SMS` default-SMS-handler mode and declare as Default SMS handler, or (c) distribute the signed APK directly via GitHub Releases. Do not add `READ_SMS` back; it is not needed.
@@ -68,10 +70,24 @@ SMS Forwarder App uses a specialUse foreground service only when the user explic
 **Explanation to paste:**
 
 ```
-The app's core function is to forward incoming SMS messages promptly according to user-defined rules. This permission is requested only when the user taps the "Battery Optimization" item in the app's in-app Settings screen, which opens the system confirmation dialog (ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS). The user may decline and still use the app. The exemption is needed because Android's Doze and app-standby battery optimizations can delay or suppress background processing of incoming SMS broadcasts, causing forwarding to fail or arrive late — the core functionality the user installed the app for. The in-app Settings screen explains that "Restricted" battery status may affect background forwarding and the permission is not used for any other purpose. If this declaration is not approved, the fallback is to remove the permission from the manifest and deep-link to the general system battery optimization settings list instead.
+The app's core function is to forward incoming SMS messages promptly according to user-defined rules. This permission is requested only when the user taps the "Battery Optimization" item in the app's in-app Settings screen, or taps "Open Settings" on the in-app reliability banner, which opens the system confirmation dialog (ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS). The user may decline and still use the app. The exemption is needed because Android's Doze and app-standby battery optimizations can delay or suppress background processing of incoming messages and forwards, causing forwarding to arrive late — the core functionality the user installed the app for. (Matching SMS messages are now processed immediately in the SMS_RECEIVED broadcast receiver, which is allowed during Doze; the exemption and optional "Keep app running" service further reduce delays caused by device-specific battery management.) The in-app Settings screen explains that "Restricted" battery status may affect background forwarding and the permission is not used for any other purpose. If this declaration is not approved, the fallback is to remove the permission from the manifest and deep-link to the general system battery optimization settings list instead.
 ```
 
-## 4. Other App content answers (v1.0.0)
+## 4. Notification access (special access — disclosure only)
+
+**API:** `NotificationListenerService` with `BIND_NOTIFICATION_LISTENER_SERVICE` permission on the service; the app never requests notification access automatically. User grants it in Android system settings (Settings → Notifications → Device & app notifications / Notification access).
+
+**Behavior:**
+- Off by default. No notifications are read until the user enables "Forward messaging notifications (RCS)" in the app's Settings and grants Notification access in system settings.
+- When enabled and granted, the listener only processes notifications whose package is one of: `com.google.android.apps.messaging` (Google Messages), `com.samsung.android.messaging`, `com.android.messaging`, `com.android.mms`. All other notifications are ignored.
+- Notification content is used only on-device for rule matching and is forwarded as SMS. It is not uploaded (no `INTERNET` permission).
+- Notification fingerprints (package, sender digits, length and hash of text, timestamp) are stored locally up to 24 hours to avoid duplicate forwards; message text is not stored in the fingerprint.
+- If notification access is revoked in system settings, the app automatically turns the feature off the next time it resumes/checks access.
+- Reviewer steps to verify: Settings → enable "Forward messaging notifications (RCS)" → the app opens system Notification access settings → allow SMS Forwarder App → return to the app (toggle shows on / "Allowed"). Send a message from a supported messaging app (e.g., an RCS message in Google Messages on a device where the sender is not delivered as an SMS broadcast) and confirm the forwarding SMS is sent and appears in the Forwarding Log with source "RCS / notification". Disable the toggle to stop all notification reading.
+
+**Privacy policy and listing disclosure:** Covered in `PRIVACY.md`, `docs/privacy.html`, `play-store/listing.md`, `play-store/data-safety.md`, and the in-app Settings note and disclaimer.
+
+## 5. Other App content answers (v1.0.0)
 
 | Section | Answer |
 |---|---|
@@ -89,7 +105,7 @@ The app's core function is to forward incoming SMS messages promptly according t
 | VPN service | Not applicable |
 | Developer verification / payments | Complete as prompted by Play Console |
 
-## 5. Content rating questionnaire quick answers
+## 6. Content rating questionnaire quick answers
 
 - Violence (realistic/fantasy/sexual/blood): No
 - Sexuality / nudity: No

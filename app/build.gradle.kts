@@ -83,6 +83,12 @@ android {
     ksp {
         arg("room.schemaLocation", "$projectDir/schemas")
     }
+
+    lint {
+        // Localized resource folders translate the older core strings only; newer strings
+        // intentionally fall back to the English default strings.
+        disable += "MissingTranslation"
+    }
 }
 
 dependencies {

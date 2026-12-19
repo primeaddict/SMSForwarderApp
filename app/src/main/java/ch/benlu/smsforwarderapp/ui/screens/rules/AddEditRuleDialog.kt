@@ -3,6 +3,7 @@ package ch.benlu.smsforwarderapp.ui.screens.rules
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -26,9 +27,12 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.ui.platform.LocalContext
 import ch.benlu.smsforwarderapp.R
+import ch.benlu.smsforwarderapp.data.model.ContentMatchType
 import ch.benlu.smsforwarderapp.data.model.FilterLogic
 import ch.benlu.smsforwarderapp.data.model.ForwardingMode
 import ch.benlu.smsforwarderapp.data.model.Rule
+import ch.benlu.smsforwarderapp.data.model.RuleMatcher
+import ch.benlu.smsforwarderapp.data.model.SenderMatchType
 import ch.benlu.smsforwarderapp.ui.ThemePreview
 import ch.benlu.smsforwarderapp.ui.theme.SMSForwarderAppTheme
 
@@ -57,7 +61,19 @@ fun AddEditRuleDialog(
     var filterAllMessages by remember { mutableStateOf(rule?.filterAllMessages ?: true) }
     var filterBySender by remember { mutableStateOf(rule?.filterBySender ?: "") }
     var filterByContent by remember { mutableStateOf(rule?.filterByContent ?: "") }
+    var filterBySenderMatchType by remember {
+        mutableStateOf(rule?.filterBySenderMatchType ?: SenderMatchType.CONTAINS)
+    }
+    var filterByContentMatchType by remember {
+        mutableStateOf(rule?.filterByContentMatchType ?: ContentMatchType.CONTAINS)
+    }
+    var excludeContent by remember { mutableStateOf(rule?.excludeContent ?: "") }
     var filterLogic by remember { mutableStateOf(rule?.filterLogic ?: FilterLogic.AND) }
+
+    val senderRegexInvalid = filterBySenderMatchType == SenderMatchType.REGEX &&
+        filterBySender.isNotBlank() && !RuleMatcher.isValidRegex(filterBySender.trim())
+    val contentRegexInvalid = filterByContentMatchType == ContentMatchType.REGEX &&
+        filterByContent.isNotBlank() && !RuleMatcher.isValidRegex(filterByContent.trim())
 
     // Auto-generate rule name based on configuration
     val generatedName = remember(recipients.toList(), forwardingMode, filterAllMessages) {
@@ -186,6 +202,9 @@ fun AddEditRuleDialog(
 
                                 if (hasError) return@Button
 
+                                // Do not save a rule with an invalid regular expression.
+                                if (senderRegexInvalid || contentRegexInvalid) return@Button
+
                                 // Create rule with auto-generated name
                                 val newRule = Rule(
                                     id = rule?.id ?: 0,
@@ -196,6 +215,9 @@ fun AddEditRuleDialog(
                                     filterAllMessages = filterAllMessages,
                                     filterBySender = filterBySender.ifBlank { null },
                                     filterByContent = filterByContent.ifBlank { null },
+                                    filterBySenderMatchType = filterBySenderMatchType,
+                                    filterByContentMatchType = filterByContentMatchType,
+                                    excludeContent = excludeContent.ifBlank { null },
                                     filterLogic = filterLogic,
                                     priority = rule?.priority ?: 0
                                 )
@@ -454,11 +476,38 @@ fun AddEditRuleDialog(
                                 onValueChange = { filterBySender = it },
                                 label = { Text(stringResource(R.string.filter_by_sender)) },
                                 placeholder = { Text(stringResource(R.string.placeholder_sender_filter)) },
-                                supportingText = { Text(stringResource(R.string.hint_sender_filter)) },
-                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+                                supportingText = {
+                                    Text(
+                                        stringResource(
+                                            if (senderRegexInvalid) R.string.error_invalid_regex
+                                            else R.string.hint_sender_filter
+                                        )
+                                    )
+                                },
+                                isError = senderRegexInvalid,
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii),
                                 singleLine = true,
                                 modifier = Modifier.fillMaxWidth()
                             )
+
+                            Text(
+                                text = stringResource(R.string.filter_sender_match_type),
+                                style = MaterialTheme.typography.labelMedium
+                            )
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .horizontalScroll(rememberScrollState()),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                SenderMatchType.entries.forEach { type ->
+                                    FilterChip(
+                                        selected = filterBySenderMatchType == type,
+                                        onClick = { filterBySenderMatchType = type },
+                                        label = { Text(stringResource(senderMatchTypeLabel(type))) }
+                                    )
+                                }
+                            }
 
                             // Filter by Content
                             OutlinedTextField(
@@ -466,9 +515,47 @@ fun AddEditRuleDialog(
                                 onValueChange = { filterByContent = it },
                                 label = { Text(stringResource(R.string.filter_by_content)) },
                                 placeholder = { Text(stringResource(R.string.placeholder_content_filter)) },
-                                supportingText = { Text(stringResource(R.string.hint_content_filter)) },
+                                supportingText = {
+                                    Text(
+                                        stringResource(
+                                            if (contentRegexInvalid) R.string.error_invalid_regex
+                                            else R.string.hint_content_filter
+                                        )
+                                    )
+                                },
+                                isError = contentRegexInvalid,
                                 minLines = 2,
                                 maxLines = 3,
+                                modifier = Modifier.fillMaxWidth()
+                            )
+
+                            Text(
+                                text = stringResource(R.string.filter_content_match_type),
+                                style = MaterialTheme.typography.labelMedium
+                            )
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .horizontalScroll(rememberScrollState()),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                ContentMatchType.entries.forEach { type ->
+                                    FilterChip(
+                                        selected = filterByContentMatchType == type,
+                                        onClick = { filterByContentMatchType = type },
+                                        label = { Text(stringResource(contentMatchTypeLabel(type))) }
+                                    )
+                                }
+                            }
+
+                            // Exclude messages containing certain keywords
+                            OutlinedTextField(
+                                value = excludeContent,
+                                onValueChange = { excludeContent = it },
+                                label = { Text(stringResource(R.string.filter_exclude_content)) },
+                                placeholder = { Text(stringResource(R.string.placeholder_exclude_content)) },
+                                supportingText = { Text(stringResource(R.string.hint_exclude_content)) },
+                                singleLine = true,
                                 modifier = Modifier.fillMaxWidth()
                             )
 
@@ -502,6 +589,23 @@ fun AddEditRuleDialog(
             }
         }
     }
+}
+
+private fun senderMatchTypeLabel(type: SenderMatchType): Int = when (type) {
+    SenderMatchType.CONTAINS -> R.string.match_sender_contains
+    SenderMatchType.EXACT -> R.string.match_sender_exact
+    SenderMatchType.STARTS_WITH -> R.string.match_sender_starts_with
+    SenderMatchType.ENDS_WITH -> R.string.match_sender_ends_with
+    SenderMatchType.REGEX -> R.string.match_sender_regex
+}
+
+private fun contentMatchTypeLabel(type: ContentMatchType): Int = when (type) {
+    ContentMatchType.CONTAINS -> R.string.match_content_contains
+    ContentMatchType.EXACT_MESSAGE -> R.string.match_content_exact
+    ContentMatchType.WHOLE_WORD -> R.string.match_content_whole_word
+    ContentMatchType.STARTS_WITH -> R.string.match_content_starts_with
+    ContentMatchType.ENDS_WITH -> R.string.match_content_ends_with
+    ContentMatchType.REGEX -> R.string.match_content_regex
 }
 
 // ========== Previews ==========

@@ -6,7 +6,10 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
+import ch.benlu.smsforwarderapp.data.dao.ForwardLogDao
 import ch.benlu.smsforwarderapp.data.dao.RuleDao
+import ch.benlu.smsforwarderapp.data.repository.ForwardLogRepository
+import ch.benlu.smsforwarderapp.data.repository.ForwardLogRepositoryImpl
 import ch.benlu.smsforwarderapp.data.repository.RuleRepository
 import ch.benlu.smsforwarderapp.data.repository.RuleRepositoryImpl
 
@@ -26,5 +29,13 @@ object RepositoryModule {
         ruleDao: RuleDao
     ): RuleRepository {
         return RuleRepositoryImpl(ruleDao)
+    }
+
+    @Provides
+    @Singleton
+    fun provideForwardLogRepository(
+        forwardLogDao: ForwardLogDao
+    ): ForwardLogRepository {
+        return ForwardLogRepositoryImpl(forwardLogDao)
     }
 }

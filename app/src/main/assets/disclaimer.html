@@ -153,11 +153,11 @@
             <strong>🔒 Your Privacy Matters</strong>
             <p>SMS Forwarder is designed with privacy as a core principle:</p>
             <ul>
-                <li><strong>100% Local Storage:</strong> All data is stored exclusively on your device. We do not have servers, databases, or cloud storage.</li>
+                <li><strong>100% Local Storage:</strong> All data — rules, the latest 200 forwarding log entries (including a short message preview), and short-lived deduplication fingerprints — is stored exclusively on your device. We do not have servers, databases, or cloud storage.</li>
                 <li><strong>No Data Collection:</strong> We do not collect, track, or analyze any of your data.</li>
                 <li><strong>No Analytics or Telemetry:</strong> The app contains no tracking code, analytics, or telemetry of any kind.</li>
                 <li><strong>No Third-Party Services:</strong> No data is sent to external servers or third parties.</li>
-                <li><strong>Local Processing:</strong> All message processing and forwarding happens entirely on your device.</li>
+                <li><strong>Local Processing:</strong> All message processing and forwarding happens entirely on your device. The forwarding log can be cleared at any time from the log screen.</li>
             </ul>
         </div>
 
@@ -167,7 +167,8 @@
             <li><strong>SMS Forwarding:</strong> When you create forwarding rules, SMS messages matching those rules will be sent via your device's SMS service to the phone numbers you specify.</li>
             <li><strong>Your Control:</strong> You have complete control over which messages are forwarded, to which phone numbers, and when.</li>
             <li><strong>Direct Forwarding:</strong> Messages are forwarded directly through your mobile carrier to the phone numbers you configure. No intermediary services are used.</li>
-            <li><strong>SMS Only:</strong> Messages sent over RCS, iMessage, WhatsApp, or other internet-based messaging services are not SMS and cannot be received or forwarded by this app.</li>
+            <li><strong>Forwarded as SMS:</strong> Matching messages are always forwarded as SMS through your mobile carrier to the phone numbers you configure. RCS, iMessage, WhatsApp, and other internet-based messages are not delivered through Android's SMS APIs.</li>
+            <li><strong>Optional Notification-Based RCS Forwarding (off by default):</strong> If you enable "Forward messaging notifications (RCS)" in Settings and grant Notification access, the app reads message notifications from supported messaging apps (Google Messages, Samsung Messages, AOSP Messaging) and forwards matching copies as SMS. It ignores other apps' notifications, works only as well as the notification content, and turns off automatically if access is revoked.</li>
         </ul>
 
         <h2>Permissions Explained</h2>
@@ -179,6 +180,7 @@
             <li><strong>FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE:</strong> To keep the optional SMS monitoring service running reliably</li>
             <li><strong>POST_NOTIFICATIONS:</strong> To show the foreground service notification and forwarding status notifications</li>
             <li><strong>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS:</strong> To let you exempt the app from battery optimization for reliable background forwarding</li>
+            <li><strong>Notification access (special access granted in Android settings):</strong> Optional; used only when you enable notification-based RCS forwarding, to read notifications from supported messaging apps for rule matching. Other apps' notifications are ignored</li>
         </ul>
         <p>These permissions are used solely for the stated functionality. No data is collected or transmitted beyond what you explicitly configure.</p>
 

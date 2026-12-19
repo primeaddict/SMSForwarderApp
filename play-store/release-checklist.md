@@ -30,7 +30,7 @@ apksigner verify --verbose --print-certs app/build/outputs/apk/release/app-relea
 aapt2 dump badging app/build/outputs/apk/release/app-release.apk | Select-String "package:|uses-permission|targetSdk"
 ```
 
-Expected permissions: `RECEIVE_SMS`, `SEND_SMS`, `RECEIVE_BOOT_COMPLETED`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `POST_NOTIFICATIONS`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, plus `WAKE_LOCK`, `ACCESS_NETWORK_STATE`, and the auto-generated `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`. There must be **no `READ_SMS`** and **no `INTERNET`**.
+Expected permissions: `RECEIVE_SMS`, `SEND_SMS`, `RECEIVE_BOOT_COMPLETED`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `POST_NOTIFICATIONS`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, plus `WAKE_LOCK`, `ACCESS_NETWORK_STATE`, and the auto-generated `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`. There must be **no `READ_SMS`** and **no `INTERNET`**. The manifest declares `<uses-feature android:name="android.hardware.telephony" android:required="true" />` because SMS forwarding requires telephony hardware.
 
 ## 1. Public web pages (privacy policy URL)
 
@@ -64,12 +64,13 @@ Use the exact text in `play-store/permissions-declarations.md` and `play-store/d
 - [ ] **Privacy policy:** `https://primeaddict.github.io/SMSForwarderApp/privacy.html`
 - [ ] **App access:** all functionality available without login; paste reviewer instructions from `permissions-declarations.md` §1.
 - [ ] **Ads:** No.
-- [ ] **Content rating:** complete IARC questionnaire (answers in `permissions-declarations.md` §5).
+- [ ] **Content rating:** complete IARC questionnaire (answers in `permissions-declarations.md` §6).
 - [ ] **Target audience and content:** 18 and over; not enrolled in Families.
 - [ ] **Data safety:** "No" to data collection and sharing (details in `data-safety.md`).
 - [ ] **SMS and Call Log permissions declaration:** select **Device automation**, paste the declaration text. Submit before or with the release; without it the release is blocked/rejected.
 - [ ] **Foreground service permissions:** Special use (`FOREGROUND_SERVICE_SPECIAL_USE`) declaration; paste text from §2.
 - [ ] **Battery optimization declaration:** paste text from §3.
+- [ ] **Notification access (special access):** no Play Console form; verify disclosure text in §4 is included in the privacy policy and listing (it is).
 - [ ] **Government apps:** No.
 - [ ] **Financial features:** None.
 - [ ] **Health:** No.
@@ -90,18 +91,22 @@ Copy from `play-store/listing.md`:
 ## 5. Internal testing on a real device
 
 1. **Release → Testing → Internal testing → Create new release**.
-2. Upload `app/build/outputs/bundle/release/app-release.aab` and add release notes (e.g., "Initial release: rule-based SMS forwarding, optional background service, battery optimization exemption.").
+2. Upload `app/build/outputs/bundle/release/app-release.aab` and add release notes (e.g., "Initial release: rule-based SMS forwarding with case-insensitive filters, local forwarding log, instant SMS processing, optional notification-based RCS forwarding, optional background service, battery optimization exemption.").
 3. Add your Google account as an internal tester and save/roll out.
 4. On the test phone, uninstall the debug build first — it is signed with the Android debug key and cannot be updated by the Play-signed release:
    ```powershell
    adb uninstall ch.benlu.smsforwarderapp
    ```
 5. Open the internal test opt-in link, install from Google Play, accept the disclaimer, grant SMS + notification permissions, create a rule forwarding to a second phone, and send a **real SMS** (not RCS) to the phone. Confirm:
+   - The forwarded SMS arrives on the second phone within a few seconds even with the screen off / phone idle.
    - `SMS Forwarded` notification appears.
    - The recipient phone receives the forwarded SMS.
+   - The Forwarding Log (history icon in the top bar) shows the entry with sender, rule, recipients, "Sent", and "SMS".
+   - Case-insensitive filter test: rule with Filter by Content `otp` (Contains) forwards "Your OTP is 123456"; with "Never forward if contains" `promo`, a promotional message is not forwarded.
    - Toggle "Keep app running" and confirm the persistent monitoring notification appears.
    - Tap "Battery Optimization" and confirm the system exemption dialog appears and status changes to "Unrestricted" after allowing.
    - Reboot the phone and confirm the monitoring notification returns if "Keep app running" was on.
+   - Optional RCS test: in Settings enable "Forward messaging notifications (RCS)", grant Notification access, send an RCS message from a supported messaging app, and confirm the forward arrives and the log source shows "RCS / notification". Disable the toggle afterward if not desired.
 6. Optionally verify logs (release builds do not log message content; debug/`adb logcat` checks are for debug builds only). Do not record real OTP content in store listings or public bug reports.
 
 ## 6. Production release

@@ -9,6 +9,24 @@
     <string name="cd_settings">Settings</string>
     <string name="cd_add_rule">Add Rule</string>
 
+    <!-- Forwarding Log Screen -->
+    <string name="title_forwarding_log">Forwarding Log</string>
+    <string name="cd_history">Forwarding log</string>
+    <string name="cd_clear_log">Clear log</string>
+    <string name="log_empty_title">No forwarded messages yet</string>
+    <string name="log_empty_subtitle">When a rule matches an incoming message, the forwarded copy and its status appear here.</string>
+    <string name="log_status_sent">Sent</string>
+    <string name="log_status_failed">Failed</string>
+    <string name="log_sent_to">To: %1$s</string>
+    <string name="log_rule">Rule: %1$s</string>
+    <string name="log_source_sms">SMS</string>
+    <string name="log_source_notification">RCS / notification</string>
+    <string name="log_privacy_note">Stored only on this device. The log keeps the latest 200 matched messages and can be cleared anytime.</string>
+    <string name="log_clear_title">Clear forwarding log?</string>
+    <string name="log_clear_message">This removes all locally stored history entries. It does not affect your rules.</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_clear_log">Clear log</string>
+
     <!-- Rules Screen -->
     <string name="rules_empty_title">No rules yet</string>
     <string name="rules_empty_subtitle">Tap + to create your first forwarding rule</string>
@@ -21,6 +39,8 @@
     <string name="rule_recipients_count_plural">%1$d recipients</string>
     <string name="rule_filter_from">From: %1$s</string>
     <string name="rule_filter_contains">Contains: %1$s</string>
+    <string name="rule_filter_content_match">%2$s: %1$s</string>
+    <string name="rule_filter_exclude">Exclude: %1$s</string>
     <string name="rule_forward_all">Forward all messages</string>
 
     <!-- Permissions Dialog -->
@@ -45,12 +65,29 @@
     <string name="filter_forward_all">Forward all messages</string>
     <string name="filter_forward_all_description">When enabled, forwards all incoming SMS without filtering</string>
     <string name="filter_by_sender">Filter by Sender</string>
-    <string name="placeholder_sender_filter">+1234567890 or pattern</string>
-    <string name="hint_sender_filter">Optional: Only forward from this number</string>
+    <string name="placeholder_sender_filter">+1234567890, VM-ICICI</string>
+    <string name="hint_sender_filter">Optional: comma-separated numbers or names. Matching ignores upper/lower case and phone formatting.</string>
+    <string name="filter_sender_match_type">Sender match</string>
+    <string name="match_sender_contains">Contains</string>
+    <string name="match_sender_exact">Exact</string>
+    <string name="match_sender_starts_with">Starts with</string>
+    <string name="match_sender_ends_with">Ends with</string>
+    <string name="match_sender_regex">Regex</string>
     <string name="filter_by_content">Filter by Content</string>
-    <string name="placeholder_content_filter">urgent, meeting, etc.</string>
-    <string name="hint_content_filter">Optional: Only forward messages containing these keywords</string>
-    <string name="filter_logic">Filter Logic</string>
+    <string name="placeholder_content_filter">otp, bank, urgent</string>
+    <string name="hint_content_filter">Optional: comma-separated words or phrases. Matching ignores upper/lower case (otp matches OTP).</string>
+    <string name="filter_content_match_type">Content match</string>
+    <string name="match_content_contains">Contains</string>
+    <string name="match_content_exact">Exact message</string>
+    <string name="match_content_whole_word">Whole word</string>
+    <string name="match_content_starts_with">Starts with</string>
+    <string name="match_content_ends_with">Ends with</string>
+    <string name="match_content_regex">Regex</string>
+    <string name="filter_exclude_content">Never forward if contains</string>
+    <string name="placeholder_exclude_content">promo, unsubscribe</string>
+    <string name="hint_exclude_content">Optional: comma-separated words. Messages containing any of them are ignored (case-insensitive).</string>
+    <string name="error_invalid_regex">Invalid regular expression</string>
+    <string name="filter_logic">Combine sender &amp; content filters</string>
     <string name="filter_logic_and">AND (both must match)</string>
     <string name="filter_logic_or">OR (either can match)</string>
     <string name="action_save">Save</string>
@@ -63,6 +100,22 @@
     <string name="settings_battery_optimization">Battery Optimization</string>
     <string name="settings_battery_unrestricted">Unrestricted — app can run freely in background</string>
     <string name="settings_battery_restricted">Restricted — tap to allow unrestricted background usage</string>
+
+    <!-- Reliability banner on Rules screen -->
+    <string name="reliability_banner_title">Faster forwarding when the phone is idle</string>
+    <string name="reliability_banner_battery_and_service">Battery optimization is on and \"Keep app running\" is off. Forwarded messages can be delayed until the phone becomes active.</string>
+    <string name="reliability_banner_battery">Battery optimization is on. Forwarded messages can be delayed while the phone is idle.</string>
+    <string name="reliability_banner_service">\"Keep app running\" is off. Enable it to reduce delays while the phone is idle.</string>
+    <string name="action_open_settings">Open Settings</string>
+
+    <!-- Settings Screen - Optional Messaging App Notifications (RCS) -->
+    <string name="settings_rcs_section">Messaging App Notifications (Optional)</string>
+    <string name="settings_rcs_toggle">Forward messaging notifications (RCS)</string>
+    <string name="settings_rcs_toggle_description">Off by default. Reads notifications from supported messaging apps (e.g., Google Messages) so RCS chats and other messages not delivered as SMS broadcasts can be forwarded as SMS. Requires Notification access.</string>
+    <string name="settings_notification_access">Notification access</string>
+    <string name="settings_notification_access_granted">Allowed — tap to manage</string>
+    <string name="settings_notification_access_not_granted">Not granted — tap to allow</string>
+    <string name="settings_rcs_privacy_note">Optional and off by default. Only notifications from supported messaging apps are read, and content stays on your device. RCS forwarding is best-effort: it only sees what the messaging app shows in its notification, and senders may appear as contact names instead of phone numbers.</string>
 
     <!-- Settings Screen -->
     <string name="settings_about">About</string>

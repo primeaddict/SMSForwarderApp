@@ -13,6 +13,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BatteryAlert
 import androidx.compose.material.icons.filled.BatteryChargingFull
 import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Policy
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -38,8 +39,12 @@ fun SettingsScreen(
     modifier: Modifier = Modifier,
     isBackgroundServiceEnabled: Boolean = false,
     isBatteryOptimizationIgnored: Boolean = false,
+    isRcsNotificationForwardingEnabled: Boolean = false,
+    isNotificationAccessGranted: Boolean = false,
     onBackgroundServiceToggle: (Boolean) -> Unit = {},
     onRequestBatteryOptimization: () -> Unit = {},
+    onRcsNotificationForwardingToggle: (Boolean) -> Unit = {},
+    onRequestNotificationAccess: () -> Unit = {},
     onViewDisclaimer: () -> Unit = {}
 ) {
     Column(
@@ -104,6 +109,69 @@ fun SettingsScreen(
                 )
             }
         }
+
+        // Optional Messaging App Notifications (RCS) Section
+        Text(
+            text = stringResource(R.string.settings_rcs_section),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(top = 16.dp)
+        )
+
+        Card(
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column {
+                // Toggle row
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { onRcsNotificationForwardingToggle(!isRcsNotificationForwardingEnabled) }
+                        .padding(16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.settings_rcs_toggle),
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                        Text(
+                            text = stringResource(R.string.settings_rcs_toggle_description),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = isRcsNotificationForwardingEnabled,
+                        onCheckedChange = onRcsNotificationForwardingToggle
+                    )
+                }
+
+                // Notification access row
+                SettingsItem(
+                    icon = Icons.Default.Notifications,
+                    title = stringResource(R.string.settings_notification_access),
+                    subtitle = if (isNotificationAccessGranted) {
+                        stringResource(R.string.settings_notification_access_granted)
+                    } else {
+                        stringResource(R.string.settings_notification_access_not_granted)
+                    },
+                    onClick = {
+                        Timber.d("Notification access clicked")
+                        onRequestNotificationAccess()
+                    }
+                )
+            }
+        }
+
+        Text(
+            text = stringResource(R.string.settings_rcs_privacy_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
 
         // Legal Section
         Text(
