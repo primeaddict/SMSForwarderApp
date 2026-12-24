@@ -28,7 +28,6 @@
     <string name="permissions_message">خودکار طور پر SMS پیغامات فارورڈ کرنے کے لیے، اس ایپ کو درج ذیل اجازتوں کی ضرورت ہے:</string>
     <string name="permissions_receive_sms">• RECEIVE_SMS: نئے پیغامات کا پتہ لگائیں</string>
     <string name="permissions_send_sms">• SEND_SMS: SMS کے ذریعے فارورڈ کریں</string>
-    <string name="permissions_privacy_note">آپ کے پیغامات مقامی طور پر پروسیس کیے جاتے ہیں اور صرف آپ کے قواعد کے مطابق فارورڈ کیے جاتے ہیں۔ کوئی ڈیٹا بیرونی سرورز کو نہیں بھیجا جاتا۔</string>
     <string name="action_grant_permissions">اجازتیں دیں</string>
 
     <!-- Add/Edit Rule Dialog -->

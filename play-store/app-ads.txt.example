@@ -1,0 +1,4 @@
+# app-ads.txt template for SMS Forwarder App
+# Replace pub-XXXXXXXXXXXXXXXX with your AdMob publisher ID, remove this comment line,
+# and host the file at the ROOT of your developer website domain (see play-store/admob-setup.md).
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

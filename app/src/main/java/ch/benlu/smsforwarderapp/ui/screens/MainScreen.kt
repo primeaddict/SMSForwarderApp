@@ -1,5 +1,8 @@
 package ch.benlu.smsforwarderapp.ui.screens
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
@@ -44,6 +47,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import ch.benlu.smsforwarderapp.R
+import ch.benlu.smsforwarderapp.ads.AdConsentManager
+import ch.benlu.smsforwarderapp.ads.BannerAd
 import ch.benlu.smsforwarderapp.ui.screens.log.ForwardLogViewModel
 import ch.benlu.smsforwarderapp.ui.screens.log.ForwardingLogScreen
 import ch.benlu.smsforwarderapp.ui.screens.rules.RulesScreen
@@ -97,6 +102,7 @@ fun MainScreen(
     val isBatteryOptimizationIgnored by settingsViewModel.isBatteryOptimizationIgnored.collectAsState()
     val isRcsNotificationForwardingEnabled by settingsViewModel.isRcsNotificationForwardingEnabled.collectAsState()
     val isNotificationAccessGranted by settingsViewModel.isNotificationAccessGranted.collectAsState()
+    val isAdPrivacyOptionsRequired by AdConsentManager.privacyOptionsRequired.collectAsState()
     val context = LocalContext.current
 
     val reliabilityMessage = when {
@@ -227,6 +233,13 @@ fun MainScreen(
                 )
             }
         },
+        bottomBar = {
+            // Banner ads only on content screens. Settings, rule editing, dialogs, and
+            // the forwarding path never show ads.
+            if (currentScreen == AppScreen.RULES || currentScreen == AppScreen.LOG) {
+                BannerAd()
+            }
+        },
         floatingActionButton = {
             if (currentScreen == AppScreen.RULES) {
                 FloatingActionButton(
@@ -276,6 +289,15 @@ fun MainScreen(
                 onRequestNotificationAccess = {
                     openNotificationAccessSettings()
                 },
+                isAdPrivacyOptionsRequired = isAdPrivacyOptionsRequired,
+                onManageAdPrivacy = {
+                    val activity = context.findActivity()
+                    if (activity != null) {
+                        AdConsentManager.showPrivacyOptionsForm(activity)
+                    } else {
+                        Timber.w("Unable to open ad privacy options: no Activity in context")
+                    }
+                },
                 onViewDisclaimer = {
                     viewModel.showDisclaimerFromSettings()
                 }
@@ -293,4 +315,10 @@ fun MainScreen(
             }
         )
     }
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }

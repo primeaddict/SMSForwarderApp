@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
+import ch.benlu.smsforwarderapp.ads.AdConsentManager
 import ch.benlu.smsforwarderapp.ui.screens.MainScreen
 import ch.benlu.smsforwarderapp.ui.theme.SMSForwarderAppTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -19,6 +20,11 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         enableEdgeToEdge()
+
+        // Gather Google UMP consent (shows a form where required) before any ad request.
+        if (savedInstanceState == null) {
+            AdConsentManager.refreshConsent(this)
+        }
 
         setContent {
             SMSForwarderAppTheme {

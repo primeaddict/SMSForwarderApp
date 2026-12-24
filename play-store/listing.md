@@ -9,6 +9,7 @@ Copy-paste text for Play Console → **Grow → Store presence → Main store li
 | App name (max 30 chars) | `SMS Forwarder App` |
 | Short description (max 80 chars) | `Auto-forward SMS to your phone numbers with custom rules.` |
 | App category | Tools |
+| Contains ads | **Yes** (banner ads via Google AdMob) |
 | Tags (optional) | SMS, Forwarding, Automation, Utilities |
 | Contact email | *(use your Play Console developer email)* |
 | Privacy policy URL | `https://primeaddict.github.io/SMSForwarderApp/privacy.html` |
@@ -47,10 +48,11 @@ HOW FORWARDING WORKS
 • Optional notification-based RCS forwarding (off by default): if you enable "Forward messaging notifications (RCS)" in Settings and grant Notification access in Android settings, the app reads message notifications posted by supported messaging apps (Google Messages, Samsung Messages, AOSP Messaging) and applies your rules to them, forwarding matching copies as SMS. Notifications from other apps are ignored. This feature is best-effort: it only sees what the messaging app shows in its notification, and senders may appear as contact names instead of phone numbers. It turns off automatically if notification access is revoked.
 
 PRIVACY AND SECURITY
-• No INTERNET permission: the app cannot send your data or messages to any server.
-• No accounts, sign-up, analytics, ads, telemetry, or third-party services.
+• Your messages stay private: SMS content, notification content, rules, forwarding log, and recipient numbers are never sent to the developer or ad networks. Forwarding works offline.
+• No accounts, sign-up, app analytics, telemetry, or cloud sync.
 • Rules and the forwarding log are stored only in the app's private on-device database.
 • Incoming messages are processed locally to check your rules. Matching messages are forwarded through your mobile carrier's SMS service to the phone numbers you configured.
+• Free with banner ads: banner ads from Google AdMob appear at the bottom of the Rules and Forwarding Log screens only — never in Settings, rule editing, or during forwarding. Google AdMob may collect device identifiers (including the Advertising ID), approximate location derived from IP address, ad interactions, and diagnostics to deliver and measure ads, as described in the privacy policy. Where required, Google's consent form (UMP) asks for your choices before ads load, and Settings → Ad privacy settings lets you change them.
 
 PERMISSIONS AND DISCLOSURE
 • RECEIVE_SMS: Receive incoming SMS broadcasts so the app can check them against your rules. The app does not read your SMS inbox or message history.
@@ -60,7 +62,8 @@ PERMISSIONS AND DISCLOSURE
 • FOREGROUND_SERVICE_SPECIAL_USE: Run the optional "Keep app running" SMS monitoring service.
 • REQUEST_IGNORE_BATTERY_OPTIMIZATIONS: Requested only when you choose to allow unrestricted background usage in Settings.
 • Notification access (special access): Optional, requested only when you enable notification-based RCS forwarding, to read notifications from supported messaging apps.
-The app shows an in-app explanation before requesting SMS permissions. It does not access contacts, location, camera, microphone, call logs, or the internet. SMS permissions are used only to forward messages according to rules you create.
+• INTERNET / AD_ID: Used only to load banner ads through Google AdMob; SMS forwarding does not use the network.
+The app shows an in-app explanation before requesting SMS permissions. It does not access contacts, GPS location, camera, microphone, or call logs. SMS permissions are used only to forward messages according to rules you create.
 
 GETTING STARTED
 1. Install and open the app, then accept the terms and privacy policy.
@@ -101,3 +104,4 @@ Suggested screenshots (use demo phone numbers such as `+15551234567`, never real
 - Forwarded copies are always SMS; notification-based RCS forwarding is described accurately as optional, off by default, best-effort, and requiring Notification access.
 - Do not use words like "guaranteed", "secure OTP forwarding", "spy", or "read someone's messages" in the listing or screenshots.
 - Keep the privacy policy URL live before submitting the app for review.
+- The app is free and contains banner ads; the privacy policy, Data Safety form, and "Contains ads" declaration in Play Console must all reflect Google AdMob as described in `play-store/admob-setup.md`.

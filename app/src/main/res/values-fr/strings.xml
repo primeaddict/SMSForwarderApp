@@ -28,7 +28,6 @@
     <string name="permissions_message">Pour transférer automatiquement les messages SMS, cette application a besoin des autorisations suivantes :</string>
     <string name="permissions_receive_sms">• RECEIVE_SMS : Détecter les nouveaux messages</string>
     <string name="permissions_send_sms">• SEND_SMS : Transférer par SMS</string>
-    <string name="permissions_privacy_note">Vos messages sont traités localement et transférés uniquement selon vos règles. Aucune donnée n\'est envoyée à des serveurs externes.</string>
     <string name="action_grant_permissions">Accorder les autorisations</string>
 
     <!-- Add/Edit Rule Dialog -->

@@ -34,10 +34,16 @@
 - Battery optimization exemption request for unrestricted background usage
 - In-app banner on the Rules screen if battery optimization is on or the background service is off
 
+### Free with Banner Ads
+- The app is free and shows banner ads from **Google AdMob** at the bottom of the Rules and Forwarding Log screens only
+- No ads in Settings, rule editing dialogs, or during forwarding — forwarding itself works offline and never shares message data with the ad SDK
+- Google's **User Messaging Platform (UMP)** collects and updates consent where required (EEA, UK, Switzerland, applicable US states); when required, **Settings → Ad privacy settings** lets users reopen the consent form
+- Real AdMob IDs are configured outside git (`admob.properties`); without them, Google's official test IDs are used
+
 ### Privacy & Security
-- All data (rules, forwarding log, deduplication fingerprints) stored locally on device
-- No `INTERNET` permission — the app cannot access the network
-- No analytics, telemetry, cloud sync, or third-party services
+- All message-related data (rules, forwarding log, deduplication fingerprints) is stored locally on device and never sent to the developer or ad networks
+- No accounts, analytics, telemetry, cloud sync, or crash reporting
+- `INTERNET` permission is used only to load banner ads; no message, notification, rule, or log data is sent over the network
 - Messages are only forwarded to phone numbers you configure, using your mobile carrier's SMS service
 
 ## Requirements
@@ -47,6 +53,7 @@
 - Notification permission (Android 13+, for foreground service and forwarding status)
 - Optional: battery optimization exemption for reliable background operation
 - Optional: Notification access (special access in system settings) for notification-based RCS forwarding
+- Internet access for banner ads (SMS forwarding still works without a network connection)
 
 ## Setup
 
@@ -105,6 +112,7 @@ if (roleManager.isRoleAvailable(RoleManager.ROLE_SMS)) {
 - **DI**: Dagger Hilt
 - **Database**: Room
 - **Background**: WorkManager + Foreground Service
+- **Ads & consent**: Google Mobile Ads (AdMob) banners + User Messaging Platform (UMP)
 - **Logging**: Timber (debug builds only)
 
 ## Building from Source
@@ -136,6 +144,19 @@ Environment variable equivalents: `SMSFORWARDER_STORE_FILE`, `SMSFORWARDER_STORE
 ```
 
 Without a signing configuration, release outputs are left unsigned. Never commit your keystore or `keystore.properties`.
+
+### AdMob Configuration
+
+The app integrates Google AdMob banner ads with UMP consent. By default (and always in debug builds) it uses Google's official **test** App ID and banner unit ID, which serve test ads and generate no revenue. For a production release, create an AdMob account, add the app, create a banner ad unit, then add a git-ignored `admob.properties` file in the project root:
+
+```properties
+appId=ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY
+bannerUnitId=ca-app-pub-XXXXXXXXXXXXXXXX/ZZZZZZZZZZ
+```
+
+Environment variable equivalents: `ADMOB_APP_ID`, `ADMOB_BANNER_UNIT_ID`. If either value is missing, both fall back to test IDs so a release is never half-configured. See [`play-store/admob-setup.md`](play-store/admob-setup.md) for the full AdMob/Play Console checklist (UMP messages, `app-ads.txt`, Data Safety and "contains ads" declarations). Never commit real ad unit IDs if you prefer to keep them private — `admob.properties` is already in `.gitignore`.
+
+> Dependency note: `play-services-ads` is pinned to `23.6.0` because the 24.x/25.x releases are compiled with Kotlin metadata newer than this project's Kotlin `2.0.21` compiler can read. Upgrade Kotlin, KSP, and the Compose compiler plugin together before bumping the Ads SDK.
 
 Play Store listing text, Data Safety answers, and permission declarations are prepared in [`play-store/`](play-store/).
 

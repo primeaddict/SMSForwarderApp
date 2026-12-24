@@ -153,11 +153,11 @@
             <strong>🔒 Your Privacy Matters</strong>
             <p>SMS Forwarder is designed with privacy as a core principle:</p>
             <ul>
-                <li><strong>100% Local Storage:</strong> All data — rules, the latest 200 forwarding log entries (including a short message preview), and short-lived deduplication fingerprints — is stored exclusively on your device. We do not have servers, databases, or cloud storage.</li>
-                <li><strong>No Data Collection:</strong> We do not collect, track, or analyze any of your data.</li>
-                <li><strong>No Analytics or Telemetry:</strong> The app contains no tracking code, analytics, or telemetry of any kind.</li>
-                <li><strong>No Third-Party Services:</strong> No data is sent to external servers or third parties.</li>
-                <li><strong>Local Processing:</strong> All message processing and forwarding happens entirely on your device. The forwarding log can be cleared at any time from the log screen.</li>
+                <li><strong>Local Storage:</strong> Your rules, the latest 200 forwarding log entries (including a short message preview), and short-lived deduplication fingerprints — are stored exclusively on your device. We do not have servers, databases, or cloud storage for your app data.</li>
+                <li><strong>Your Messages Stay Private:</strong> We do not collect, receive, or analyze your SMS content, notification content, rules, forwarding log, or recipient numbers. Message processing happens locally and is never sent to the developer or ad networks.</li>
+                <li><strong>No App Analytics or Telemetry:</strong> The app includes no analytics, crash-reporting, or cloud-sync code.</li>
+                <li><strong>Advertising (Google AdMob):</strong> The free app shows banner ads on the Rules and Forwarding Log screens through the Google Mobile Ads SDK. The ad SDK may collect device identifiers (including the Advertising ID), approximate location derived from IP address, ad interactions, and diagnostics to deliver and measure ads and prevent fraud, as described in Google's Privacy Policy. Where required, Google's User Messaging Platform (UMP) asks for your consent before ads are requested, and Settings → Ad privacy settings lets you change your choices.</li>
+                <li><strong>Local Processing:</strong> All message processing and forwarding happens entirely on your device, and forwarding works offline. The forwarding log can be cleared at any time from the log screen.</li>
             </ul>
         </div>
 
@@ -169,6 +169,7 @@
             <li><strong>Direct Forwarding:</strong> Messages are forwarded directly through your mobile carrier to the phone numbers you configure. No intermediary services are used.</li>
             <li><strong>Forwarded as SMS:</strong> Matching messages are always forwarded as SMS through your mobile carrier to the phone numbers you configure. RCS, iMessage, WhatsApp, and other internet-based messages are not delivered through Android's SMS APIs.</li>
             <li><strong>Optional Notification-Based RCS Forwarding (off by default):</strong> If you enable "Forward messaging notifications (RCS)" in Settings and grant Notification access, the app reads message notifications from supported messaging apps (Google Messages, Samsung Messages, AOSP Messaging) and forwards matching copies as SMS. It ignores other apps' notifications, works only as well as the notification content, and turns off automatically if access is revoked.</li>
+            <li><strong>Advertising:</strong> To keep the app free, banner ads are requested from Google AdMob. This shares device identifiers (including the Advertising ID), approximate location, ad interactions, and diagnostic data with Google as described in the privacy policy. Your messages, rules, log, and recipient numbers are never shared with the ad SDK.</li>
         </ul>
 
         <h2>Permissions Explained</h2>
@@ -181,8 +182,9 @@
             <li><strong>POST_NOTIFICATIONS:</strong> To show the foreground service notification and forwarding status notifications</li>
             <li><strong>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS:</strong> To let you exempt the app from battery optimization for reliable background forwarding</li>
             <li><strong>Notification access (special access granted in Android settings):</strong> Optional; used only when you enable notification-based RCS forwarding, to read notifications from supported messaging apps for rule matching. Other apps' notifications are ignored</li>
+            <li><strong>INTERNET / ACCESS_NETWORK_STATE / AD_ID:</strong> Used only to request and display banner ads through Google AdMob (including ad delivery, measurement, and fraud prevention subject to your consent choices). SMS forwarding does not use the network</li>
         </ul>
-        <p>These permissions are used solely for the stated functionality. No data is collected or transmitted beyond what you explicitly configure.</p>
+        <p>These permissions are used solely for the stated functionality. No message content, notification content, rule data, forwarding log, or recipient numbers are transmitted off your device; network access is used only for ads as described in the privacy policy.</p>
 
         <h2>Your Responsibilities</h2>
         <ul>

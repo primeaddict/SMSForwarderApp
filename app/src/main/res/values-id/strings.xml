@@ -28,7 +28,6 @@
     <string name="permissions_message">Untuk meneruskan pesan SMS secara otomatis, aplikasi ini memerlukan izin berikut:</string>
     <string name="permissions_receive_sms">• RECEIVE_SMS: Deteksi pesan baru</string>
     <string name="permissions_send_sms">• SEND_SMS: Teruskan melalui SMS</string>
-    <string name="permissions_privacy_note">Pesan Anda diproses secara lokal dan hanya diteruskan sesuai dengan aturan Anda. Tidak ada data yang dikirim ke server eksternal.</string>
     <string name="action_grant_permissions">Berikan Izin</string>
 
     <!-- Add/Edit Rule Dialog -->

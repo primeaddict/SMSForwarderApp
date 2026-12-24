@@ -24,6 +24,12 @@
     <!-- Battery optimization exemption request -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
+    <!-- Network access is used only to load banner ads via Google AdMob.
+         SMS forwarding itself works entirely offline. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Advertising ID, used by the Google Mobile Ads SDK for ad delivery and measurement. -->
+    <uses-permission android:name="android.permission.AD_ID" />
+
     <application
         android:name=".SmsForwarderApplication"
         android:allowBackup="true"
@@ -34,6 +40,12 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.SMSForwarderApp">
+
+        <!-- AdMob App ID. Defaults to Google's test App ID; set real IDs in the
+             untracked admob.properties file for a production release. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
 
         <!-- Disable default WorkManager initialization - we use Hilt's WorkerFactory -->
         <provider

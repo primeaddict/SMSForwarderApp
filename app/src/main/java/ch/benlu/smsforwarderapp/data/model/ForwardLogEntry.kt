@@ -7,8 +7,8 @@ import androidx.room.PrimaryKey
  * Local forwarding history entry shown in the in-app Forwarding Log.
  *
  * Only the latest entries are kept (see MAX_LOG_ENTRIES in ForwardLogRepository) and the
- * message body is stored only as a short preview. Nothing is uploaded; the app has no
- * INTERNET permission.
+ * message body is stored only as a short preview. Log data is never uploaded; network
+ * access is used only by the ad SDK for banner ads.
  */
 @Entity(tableName = "forward_log")
 data class ForwardLogEntry(

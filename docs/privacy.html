@@ -63,18 +63,15 @@
 <body>
 <main>
   <h1>Privacy Policy — SMS Forwarder App</h1>
-  <p class="updated"><strong>Last updated:</strong> December 18, 2026</p>
+  <p class="updated"><strong>Last updated:</strong> December 24, 2026</p>
 
-  <p>SMS Forwarder App ("the app", package <code>ch.benlu.smsforwarderapp</code>) is an Android application that forwards incoming SMS messages — and, optionally and off by default, messaging-app notifications from supported apps such as Google Messages — to phone numbers you configure. This policy explains what data the app accesses and how it is handled.</p>
+  <p>SMS Forwarder App ("the app", package <code>ch.benlu.smsforwarderapp</code>) is an Android application that forwards incoming SMS messages — and, optionally and off by default, messaging-app notifications from supported apps such as Google Messages — to phone numbers you configure. The app is free to use and shows banner ads provided by Google AdMob. This policy explains what data the app accesses and how it is handled.</p>
 
   <div class="summary">
-    <strong>The short version:</strong> The app has no <code>INTERNET</code> permission, has no servers, and does not collect, transmit, sell, or share any personal data. Everything happens locally on your device.
+    <strong>The short version:</strong> Your messages, rules, and forwarding log stay on your device and are not sent to the developer. The app shows banner ads through Google AdMob, which may collect device identifiers (including the Advertising ID), approximate location, ad interactions, and diagnostics to deliver and measure ads; in regions where consent is required, you choose through Google's consent form before ads load.
   </div>
 
-  <h2>Data We Collect</h2>
-  <p><strong>We do not collect, transmit, sell, or share any personal data.</strong> The app has no <code>INTERNET</code> permission and cannot send data off your device to the developer or any third party. There are no analytics, advertising SDKs, telemetry, crash reporting services, cloud sync features, or user accounts.</p>
-
-  <h2>How Message Data Is Used</h2>
+  <h2>Message Data and Forwarding</h2>
   <ul>
     <li>The app's core function works with <strong>SMS</strong>. Messages sent through RCS, iMessage, WhatsApp, or other internet-based messaging services are not delivered to the app through Android's SMS APIs.</li>
     <li>Incoming SMS content is delivered to the app by Android in the <code>SMS_RECEIVED</code> broadcast and is used on your device solely to determine whether it matches a forwarding rule you created.</li>
@@ -82,14 +79,26 @@
     <li><strong>Optional notification-based forwarding (off by default):</strong> If you explicitly enable "Forward messaging notifications (RCS)" in Settings and grant Notification access in Android system settings, the app reads notifications posted by supported messaging apps (<code>com.google.android.apps.messaging</code>, <code>com.samsung.android.messaging</code>, <code>com.android.messaging</code>, <code>com.android.mms</code>). This lets the app apply your rules to message content that arrives through a notification rather than an SMS broadcast (for example, RCS chats in Google Messages) and forward matching copies as SMS. Notifications from other apps are ignored. This feature is best-effort: it only sees what the messaging app chooses to show in its notification, and senders may appear as contact names instead of phone numbers.</li>
     <li>Rule configurations (names, recipient phone numbers, sender/content filters, exclusions, match types, and enabled state) are stored locally in a database on your device.</li>
     <li>A short deduplication fingerprint (sender digits, message length, and a numeric hash of the message text — not the text itself) is kept briefly on device so the same message is not forwarded twice through both the SMS and notification paths. When notification access is enabled, a notification fingerprint is kept for up to 24 hours to avoid re-forwarding the same notification.</li>
-    <li>The app does not upload message content, notification content, or rule data to any server.</li>
+    <li>The app does not send message content, notification content, rule data, forwarding log entries, or recipient numbers to the developer or to any ad network.</li>
   </ul>
+
+  <h2>Advertising (Google AdMob)</h2>
+  <p>The app displays banner ads on the main Rules screen and Forwarding Log screen using the Google Mobile Ads SDK (AdMob). Ads are not shown in Settings, in rule editing dialogs, or during message forwarding, and the forwarding logic does not use any ad data.</p>
+  <p>The Google Mobile Ads SDK may automatically collect and share the following data with Google for advertising, analytics, and fraud-prevention purposes, as described in Google's own privacy policies:</p>
+  <ul>
+    <li><strong>Device identifiers</strong>, including the Android Advertising ID and app set ID, and IP address</li>
+    <li><strong>Approximate location</strong>, inferred from your IP address (not GPS)</li>
+    <li><strong>Ad interactions</strong>, such as ad impressions and clicks</li>
+    <li><strong>Diagnostic and performance information</strong> about the ad SDK</li>
+  </ul>
+  <p>This data is transmitted over an encrypted connection to Google. The developer does not receive or store it. Google's handling of this data is governed by <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>. You can reset or delete your Advertising ID and opt out of personalized ads in your device's Google settings.</p>
+  <p><strong>Consent:</strong> In regions where consent is required (for example the EEA, UK, Switzerland, and US states with applicable privacy laws), the app uses Google's User Messaging Platform (UMP) to request and store your consent choices, and ads are requested only as permitted by those choices. Where UMP reports that privacy options are required, Settings shows an <strong>Ad privacy settings</strong> entry that lets you review or change your choices at any time.</p>
 
   <h2>Forwarding Log Stored on Your Device</h2>
   <ul>
     <li>The app keeps a local <strong>Forwarding Log</strong> (top bar icon on the Rules screen) so you can confirm which messages were forwarded. Each entry stores the message sender, a short message preview (up to 200 characters), the matched rule name, recipient phone numbers, the forwarding time, the source (SMS or notification), and whether the send attempt succeeded or failed.</li>
     <li>Only the latest <strong>200</strong> log entries are kept. Old entries are removed automatically, and you can clear the entire log at any time from the log screen.</li>
-    <li>The forwarding log is stored only in the app's private on-device database. It is never uploaded, and it is removed when you clear the log, clear the app's storage, or uninstall the app.</li>
+    <li>The forwarding log is stored only in the app's private on-device database. It is never uploaded or shared with the ad SDK, and it is removed when you clear the log, clear the app's storage, or uninstall the app.</li>
   </ul>
 
   <h2>Permissions Explained</h2>
@@ -100,12 +109,15 @@
     <li><strong>FOREGROUND_SERVICE / FOREGROUND_SERVICE_SPECIAL_USE:</strong> Keep the optional SMS monitoring service running reliably.</li>
     <li><strong>POST_NOTIFICATIONS:</strong> Show the foreground service notification and forwarding status notifications (Android 13+).</li>
     <li><strong>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS:</strong> Allow you to exempt the app from battery optimization for reliable background forwarding.</li>
+    <li><strong>INTERNET / ACCESS_NETWORK_STATE:</strong> Used to request and display ads through Google AdMob. SMS forwarding and rule matching work offline and never send message data over the network.</li>
+    <li><strong>AD_ID and related advertising-services permissions:</strong> Used by the Google Mobile Ads SDK for ad delivery, frequency capping, measurement, and fraud prevention, subject to your consent choices and device settings.</li>
     <li><strong>Notification access (special access granted in Android settings, not a runtime permission):</strong> Optional and used only when you enable "Forward messaging notifications (RCS)". With your permission, the app reads notification content from the supported messaging apps listed above for rule matching. Notifications from other apps are never read. You can revoke notification access at any time in system settings, and the feature turns off automatically when access is revoked.</li>
   </ul>
-  <p>These permissions are used solely for the stated forwarding functionality. The app does not request contacts, location, camera, microphone, phone state, call logs, or storage permissions.</p>
+  <p>The SMS, notification, boot, foreground-service, and battery permissions are used solely for the stated forwarding functionality. The app does not request contacts, precise location, camera, microphone, phone state, call logs, or storage permissions.</p>
 
   <h2>Sharing of Data</h2>
-  <p>We do not share any data with third parties. When a forwarding rule matches, the message is sent as an SMS through your mobile carrier to the phone number(s) you configured. This is a user-directed action performed via your device's telephony service, not a transfer to the developer. Your mobile carrier's own privacy practices apply to SMS delivery.</p>
+  <p>We do not sell or share your messages, rules, forwarding log, or recipient numbers with anyone. When a forwarding rule matches, the message is sent as an SMS through your mobile carrier to the phone number(s) you configured. This is a user-directed action performed via your device's telephony service, not a transfer to the developer. Your mobile carrier's own privacy practices apply to SMS delivery.</p>
+  <p>For advertising, the Google Mobile Ads SDK shares the data described in the Advertising section above with Google, subject to your consent choices and device settings. No other third parties receive data from the app.</p>
 
   <h2>Data Retention and Deletion</h2>
   <ul>
@@ -113,20 +125,21 @@
     <li>The Forwarding Log stores the latest 200 forwarding entries (including a short message preview of up to 200 characters) locally on your device. You can clear it at any time from the log screen; clearing the log or uninstalling the app removes it.</li>
     <li>Deduplication fingerprints are kept only briefly on device and contain no message text.</li>
     <li>To remove all locally stored app data, clear the log, clear the app's storage in Android settings, or uninstall the app.</li>
-    <li>Because the developer collects no data, there is no server-side data to request deletion of.</li>
+    <li>The developer does not operate servers or hold any personal data about you. Advertising data is retained by Google according to Google's policies; you can reset or delete your Advertising ID in your device's Google settings.</li>
   </ul>
 
   <h2>Security</h2>
-  <p>The app processes messages locally and does not transmit data to the developer. No method of electronic storage or transmission is completely secure; you are responsible for securing your device with a lock screen and for choosing recipient phone numbers you trust.</p>
+  <p>Message processing happens locally on your device and message data is not transmitted to the developer. Ad requests are transmitted to Google over encrypted connections. No method of electronic storage or transmission is completely secure; you are responsible for securing your device with a lock screen and for choosing recipient phone numbers you trust.</p>
 
   <h2>Children's Privacy</h2>
-  <p>The app is not directed to children and we do not knowingly collect any information from anyone, including children.</p>
+  <p>The app is not directed to children and we do not knowingly collect any information from anyone, including children. The app's ad requests are not tagged for users under the age of consent.</p>
 
   <h2>Your Choices and Responsibilities</h2>
   <ul>
     <li>Forwarding rules are entirely user-configured and can be disabled or deleted at any time.</li>
     <li>Optional notification-based forwarding is off by default, can be turned off at any time, and notification access can be revoked in system settings.</li>
     <li>The local forwarding log can be cleared at any time.</li>
+    <li>Where required, you can review or change your ad consent choices in the app's Settings (<strong>Ad privacy settings</strong>). You can also reset or delete your Advertising ID and manage ad personalization in your device's Google settings.</li>
     <li>You are responsible for ensuring you have the legal right to forward messages, respecting the privacy and confidentiality of message senders and recipients, and complying with applicable laws and regulations.</li>
   </ul>
 

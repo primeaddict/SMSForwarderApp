@@ -42,5 +42,5 @@ object PermissionsHelper {
     /**
      * User-friendly explanation for why we need SMS permissions.
      */
-    const val PERMISSION_RATIONALE = "SMS Forwarder needs the following permissions to work:\n\n• RECEIVE_SMS: To receive incoming SMS messages\n• SEND_SMS: To forward messages via SMS\n\nYour messages are processed locally and only forwarded according to your rules. No data is sent to external servers."
+    const val PERMISSION_RATIONALE = "SMS Forwarder needs the following permissions to work:\n\n• RECEIVE_SMS: To receive incoming SMS messages\n• SEND_SMS: To forward messages via SMS\n\nYour messages are matched and forwarded according to your rules and are never sent to the developer. The app shows banner ads through Google AdMob, which may collect device and ad-interaction data as described in the privacy policy."
 }

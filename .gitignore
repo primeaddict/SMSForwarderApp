@@ -21,6 +21,7 @@ local.properties
 *.pem
 *.key
 keystore.properties
+admob.properties
 
 # Build artifacts
 /app/build/

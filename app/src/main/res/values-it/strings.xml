@@ -28,7 +28,6 @@
     <string name="permissions_message">Per inoltrare automaticamente i messaggi SMS, questa app necessita delle seguenti autorizzazioni:</string>
     <string name="permissions_receive_sms">• RECEIVE_SMS: Rileva nuovi messaggi</string>
     <string name="permissions_send_sms">• SEND_SMS: Inoltra tramite SMS</string>
-    <string name="permissions_privacy_note">I tuoi messaggi vengono elaborati localmente e inoltrati solo secondo le tue regole. Nessun dato viene inviato a server esterni.</string>
     <string name="action_grant_permissions">Concedi autorizzazioni</string>
 
     <!-- Add/Edit Rule Dialog -->

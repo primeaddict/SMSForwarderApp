@@ -28,7 +28,6 @@
     <string name="permissions_message">Um SMS-Nachrichten automatisch weiterzuleiten, benötigt diese App die folgenden Berechtigungen:</string>
     <string name="permissions_receive_sms">• RECEIVE_SMS: Neue Nachrichten erkennen</string>
     <string name="permissions_send_sms">• SEND_SMS: Per SMS weiterleiten</string>
-    <string name="permissions_privacy_note">Ihre Nachrichten werden lokal verarbeitet und nur gemäß Ihren Regeln weitergeleitet. Es werden keine Daten an externe Server gesendet.</string>
     <string name="action_grant_permissions">Berechtigungen erteilen</string>
 
     <!-- Add/Edit Rule Dialog -->

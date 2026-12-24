@@ -48,7 +48,7 @@
     <string name="permissions_message">To automatically forward SMS messages, this app needs the following permissions:</string>
     <string name="permissions_receive_sms">• RECEIVE_SMS: Detect new messages</string>
     <string name="permissions_send_sms">• SEND_SMS: Forward via SMS</string>
-    <string name="permissions_privacy_note">Your messages are processed locally and only forwarded according to your rules. No data is sent to external servers.</string>
+    <string name="permissions_privacy_note">Your messages are matched and forwarded according to your rules and are never sent to the developer. The app shows banner ads through Google AdMob, which may collect device and ad-interaction data as described in the privacy policy.</string>
     <string name="action_grant_permissions">Grant Permissions</string>
 
     <!-- Add/Edit Rule Dialog -->
@@ -147,4 +147,7 @@
     <string name="close">Close</string>
     <string name="settings_terms_privacy">Terms &amp; Privacy</string>
     <string name="settings_view_disclaimer">View Disclaimer</string>
+    <string name="settings_ad_privacy">Ad privacy settings</string>
+    <string name="settings_ad_privacy_subtitle">Review or change your consent choices for ads</string>
+    <string name="cd_ad">Advertisement</string>
 </resources>

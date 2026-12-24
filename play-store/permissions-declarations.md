@@ -12,7 +12,7 @@ Rationale: the app lets users define their own rules/triggers (sender number and
 **Description to paste (≤ 500 characters suggested; trim if the field is shorter):**
 
 ```
-SMS Forwarder App's core, user-facing functionality is rule-based SMS forwarding. Users create rules with their own triggers (sender number, message content, or forward-all) and recipient phone numbers. RECEIVE_SMS is used only to receive the SMS_RECEIVED broadcast and evaluate those rules; SEND_SMS is used only to forward matching messages to the user's configured numbers via the carrier. All processing is on-device, with no INTERNET permission, no servers, and no sharing. No alternative API exists for forwarding SMS.
+SMS Forwarder App's core, user-facing functionality is rule-based SMS forwarding. Users create rules with their own triggers (sender number, message content, or forward-all) and recipient phone numbers. RECEIVE_SMS is used only to receive the SMS_RECEIVED broadcast and evaluate those rules; SEND_SMS is used only to forward matching messages to the user's configured numbers via the carrier. Message processing is entirely on-device; no message content or rules are sent to the developer or ad networks. INTERNET permission is used only for Google AdMob banner ads. No alternative API exists for forwarding SMS.
 ```
 
 **Alternate longer explanation (if the form allows more text):**
@@ -26,7 +26,7 @@ Why each permission is necessary:
 
 User control and disclosure: Rules are created, edited, disabled, and deleted by the user. Before saving the first rule the app displays a permission rationale explaining that SMS permissions are required to receive and forward messages, then requests the runtime permissions. The in-app Terms & Privacy notice and the Play listing explain how forwarding works, including that copies are always sent as SMS and that optional notification-based RCS forwarding is off by default.
 
-Privacy: The app has no INTERNET permission, no servers, no accounts, no analytics, and no ads. Message content is processed locally only for rule matching. Rules and the latest 200 forwarding-log entries (sender, short preview, rule name, recipients, time, source, status) are stored only in the app's private local database; the log is user-visible and clearable at any time. Forwarding is a user-directed SMS action sent through the user's carrier to the user's chosen numbers.
+Privacy: The app has no servers, no accounts, and no analytics. Message content is processed locally only for rule matching and is never sent to the developer or ad networks. Rules and the latest 200 forwarding-log entries (sender, short preview, rule name, recipients, time, source, status) are stored only in the app's private local database; the log is user-visible and clearable at any time. Forwarding is a user-directed SMS action sent through the user's carrier to the user's chosen numbers. The app is free and shows Google AdMob banner ads (with Google UMP consent where required); Internet access and the Advertising ID are used only for ads, and ads are never shown in rule editing or during forwarding.
 
 No alternative: There is no alternative API that can receive SMS broadcasts and send SMS messages for user-defined forwarding rules.
 ```
@@ -53,14 +53,14 @@ No login or account is required; all features are available on first launch afte
 **App content → Foreground service permissions → Special use:** select the app(s) using `specialUse` and paste:
 
 ```
-SMS Forwarder App uses a specialUse foreground service only when the user explicitly enables the optional "Keep app running" switch in Settings. The service's purpose is to keep the user's SMS forwarding rules responsive in the background and to display a persistent "SMS forwarding active" status notification so the user knows forwarding is running and can stop it at any time. The service does not access the camera, microphone, location, or any other foreground service type; it performs no network activity (the app has no INTERNET permission). None of the standard foreground service types apply to ongoing SMS monitoring, so specialUse is required on Android 14+.
+SMS Forwarder App uses a specialUse foreground service only when the user explicitly enables the optional "Keep app running" switch in Settings. The service's purpose is to keep the user's SMS forwarding rules responsive in the background and to display a persistent "SMS forwarding active" status notification so the user knows forwarding is running and can stop it at any time. The service does not access the camera, microphone, location, or any other foreground service type; the service itself performs no network activity (the app's INTERNET permission is used only for banner ads displayed in the foreground UI). None of the standard foreground service types apply to ongoing SMS monitoring, so specialUse is required on Android 14+.
 ```
 
 **Declaration checklist:**
 - The service is started only from `SettingsViewModel.setBackgroundServiceEnabled(true)` when the user toggles "Keep app running".
 - `SmsMonitoringService` calls `startForeground()` immediately with a persistent notification on channel `sms_monitoring_channel`.
 - Toggling the switch off calls `stopService()`; Android 13+ permission `POST_NOTIFICATIONS` is checked before starting.
-- No network, location, camera, microphone, or media usage.
+- The foreground service itself uses no network, location, camera, microphone, or media; the app's `INTERNET` permission is used only for AdMob banner ads in the UI.
 
 ## 3. Battery optimization exemption declaration
 
@@ -80,7 +80,7 @@ The app's core function is to forward incoming SMS messages promptly according t
 **Behavior:**
 - Off by default. No notifications are read until the user enables "Forward messaging notifications (RCS)" in the app's Settings and grants Notification access in system settings.
 - When enabled and granted, the listener only processes notifications whose package is one of: `com.google.android.apps.messaging` (Google Messages), `com.samsung.android.messaging`, `com.android.messaging`, `com.android.mms`. All other notifications are ignored.
-- Notification content is used only on-device for rule matching and is forwarded as SMS. It is not uploaded (no `INTERNET` permission).
+- Notification content is used only on-device for rule matching and is forwarded as SMS. It is never sent to the developer or shared with the ad SDK.
 - Notification fingerprints (package, sender digits, length and hash of text, timestamp) are stored locally up to 24 hours to avoid duplicate forwards; message text is not stored in the fingerprint.
 - If notification access is revoked in system settings, the app automatically turns the feature off the next time it resumes/checks access.
 - Reviewer steps to verify: Settings → enable "Forward messaging notifications (RCS)" → the app opens system Notification access settings → allow SMS Forwarder App → return to the app (toggle shows on / "Allowed"). Send a message from a supported messaging app (e.g., an RCS message in Google Messages on a device where the sender is not delivered as an SMS broadcast) and confirm the forwarding SMS is sent and appears in the Forwarding Log with source "RCS / notification". Disable the toggle to stop all notification reading.
@@ -93,14 +93,14 @@ The app's core function is to forward incoming SMS messages promptly according t
 |---|---|
 | Privacy policy | `https://primeaddict.github.io/SMSForwarderApp/privacy.html` |
 | App access | All functionality is available without login or special access. Include the reviewer instructions above. |
-| Ads | No ads |
+| Ads | **Yes** — banner ads via Google AdMob on the Rules and Forwarding Log screens; Google UMP consent form where required; Settings → Ad privacy settings to change choices |
 | Content rating questionnaire | Category: Utility / Productivity (Tools). No violence, sexuality, profanity, drugs, gambling, weapons, or simulated gambling. No user-generated content or social features. No user location sharing. IARC rating expected: Everyone / PEGI 3 / USK 0. |
 | Target audience and content | Age 18 and over (recommended: the app can forward sensitive messages and is intended for adult personal/device-automation use; not designed for children). Not enrolled in Families. |
 | Government apps | No |
 | Financial features | None (no financial products, lending, banking, payments, or financial info access) |
 | Health | No health features or health apps |
 | News app | No |
-| Data safety | No data collected, no data shared (see `data-safety.md`) |
+| Data safety | Data collected and shared by Google AdMob (device/other IDs, approximate location, app activity, diagnostics); no message content collected (see `data-safety.md`) |
 | Photo and video permissions / location permissions | Not applicable (not requested) |
 | VPN service | Not applicable |
 | Developer verification / payments | Complete as prompted by Play Console |

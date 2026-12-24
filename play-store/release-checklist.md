@@ -30,7 +30,9 @@ apksigner verify --verbose --print-certs app/build/outputs/apk/release/app-relea
 aapt2 dump badging app/build/outputs/apk/release/app-release.apk | Select-String "package:|uses-permission|targetSdk"
 ```
 
-Expected permissions: `RECEIVE_SMS`, `SEND_SMS`, `RECEIVE_BOOT_COMPLETED`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `POST_NOTIFICATIONS`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, plus `WAKE_LOCK`, `ACCESS_NETWORK_STATE`, and the auto-generated `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`. There must be **no `READ_SMS`** and **no `INTERNET`**. The manifest declares `<uses-feature android:name="android.hardware.telephony" android:required="true" />` because SMS forwarding requires telephony hardware.
+Expected permissions: `RECEIVE_SMS`, `SEND_SMS`, `RECEIVE_BOOT_COMPLETED`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `POST_NOTIFICATIONS`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, `INTERNET`, `AD_ID`, `com.google.android.gms.permission.AD_ID`, `ACCESS_NETWORK_STATE`, `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`, `ACCESS_ADSERVICES_TOPICS`, `WAKE_LOCK`, and the auto-generated `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`. There must be **no `READ_SMS`**. `INTERNET` and the ad-ID permissions are used only by Google AdMob for banner ads. The manifest declares `<uses-feature android:name="android.hardware.telephony" android:required="true" />` because SMS forwarding requires telephony hardware.
+
+**AdMob before release:** add real IDs to the git-ignored `admob.properties` (or `ADMOB_APP_ID`/`ADMOB_BANNER_UNIT_ID` env vars) and rebuild; otherwise the release falls back to Google's test ads and earns no revenue. Publish UMP GDPR/US-states messages in AdMob and host `app-ads.txt` at the developer website root — full steps in `play-store/admob-setup.md`.
 
 ## 1. Public web pages (privacy policy URL)
 
@@ -63,10 +65,10 @@ Use the exact text in `play-store/permissions-declarations.md` and `play-store/d
 
 - [ ] **Privacy policy:** `https://primeaddict.github.io/SMSForwarderApp/privacy.html`
 - [ ] **App access:** all functionality available without login; paste reviewer instructions from `permissions-declarations.md` §1.
-- [ ] **Ads:** No.
+- [ ] **Ads:** **Yes** — the app contains banner ads (Google AdMob). Complete the AdMob setup in `admob-setup.md` first.
 - [ ] **Content rating:** complete IARC questionnaire (answers in `permissions-declarations.md` §6).
 - [ ] **Target audience and content:** 18 and over; not enrolled in Families.
-- [ ] **Data safety:** "No" to data collection and sharing (details in `data-safety.md`).
+- [ ] **Data safety:** "Yes" to data collection/sharing by Google AdMob (device/other IDs, approximate location, app activity, diagnostics); no message content collected (details in `data-safety.md`).
 - [ ] **SMS and Call Log permissions declaration:** select **Device automation**, paste the declaration text. Submit before or with the release; without it the release is blocked/rejected.
 - [ ] **Foreground service permissions:** Special use (`FOREGROUND_SERVICE_SPECIAL_USE`) declaration; paste text from §2.
 - [ ] **Battery optimization declaration:** paste text from §3.
@@ -107,7 +109,11 @@ Copy from `play-store/listing.md`:
    - Tap "Battery Optimization" and confirm the system exemption dialog appears and status changes to "Unrestricted" after allowing.
    - Reboot the phone and confirm the monitoring notification returns if "Keep app running" was on.
    - Optional RCS test: in Settings enable "Forward messaging notifications (RCS)", grant Notification access, send an RCS message from a supported messaging app, and confirm the forward arrives and the log source shows "RCS / notification". Disable the toggle afterward if not desired.
-6. Optionally verify logs (release builds do not log message content; debug/`adb logcat` checks are for debug builds only). Do not record real OTP content in store listings or public bug reports.
+6. Ads checks:
+   - With test IDs (debug build or release without `admob.properties`), confirm a test banner appears at the bottom of the Rules and Forwarding Log screens, above the navigation bar; the FAB stays above the banner; no banner appears in Settings, Add/Edit Rule, permission dialogs, or during forwarding.
+   - With real IDs, confirm the banner loads on a physical device, the EEA/UK/CH consent form appears (use UMP debug geography or an EEA test network), and **Settings → Ad privacy settings** appears when UMP reports privacy options are required and reopens the form.
+   - Never tap real ads on your own device; use test ads during development.
+7. Optionally verify logs (release builds do not log message content; debug/`adb logcat` checks are for debug builds only). Do not record real OTP content in store listings or public bug reports.
 
 ## 6. Production release
 

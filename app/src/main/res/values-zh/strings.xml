@@ -28,7 +28,6 @@
     <string name="permissions_message">要自动转发短信，此应用需要以下权限：</string>
     <string name="permissions_receive_sms">• RECEIVE_SMS：检测新消息</string>
     <string name="permissions_send_sms">• SEND_SMS：通过短信转发</string>
-    <string name="permissions_privacy_note">您的消息将在本地处理，仅根据您的规则转发。不会向外部服务器发送任何数据。</string>
     <string name="action_grant_permissions">授予权限</string>
 
     <!-- Add/Edit Rule Dialog -->

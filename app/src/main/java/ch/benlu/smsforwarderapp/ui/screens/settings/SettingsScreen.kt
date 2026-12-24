@@ -15,6 +15,7 @@ import androidx.compose.material.icons.filled.BatteryChargingFull
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Policy
+import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -45,6 +46,8 @@ fun SettingsScreen(
     onRequestBatteryOptimization: () -> Unit = {},
     onRcsNotificationForwardingToggle: (Boolean) -> Unit = {},
     onRequestNotificationAccess: () -> Unit = {},
+    isAdPrivacyOptionsRequired: Boolean = false,
+    onManageAdPrivacy: () -> Unit = {},
     onViewDisclaimer: () -> Unit = {}
 ) {
     Column(
@@ -194,6 +197,17 @@ fun SettingsScreen(
                         onViewDisclaimer()
                     }
                 )
+                if (isAdPrivacyOptionsRequired) {
+                    SettingsItem(
+                        icon = Icons.Default.PrivacyTip,
+                        title = stringResource(R.string.settings_ad_privacy),
+                        subtitle = stringResource(R.string.settings_ad_privacy_subtitle),
+                        onClick = {
+                            Timber.d("Manage ad privacy clicked")
+                            onManageAdPrivacy()
+                        }
+                    )
+                }
             }
         }
 
@@ -292,7 +306,8 @@ private fun SettingsScreenPreview() {
         Surface {
             SettingsScreen(
                 isBackgroundServiceEnabled = true,
-                isBatteryOptimizationIgnored = true
+                isBatteryOptimizationIgnored = true,
+                isAdPrivacyOptionsRequired = true
             )
         }
     }

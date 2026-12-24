@@ -28,7 +28,6 @@
     <string name="permissions_message">স্বয়ংক্রিয়ভাবে SMS বার্তা ফরওয়ার্ড করতে, এই অ্যাপটির নিম্নলিখিত অনুমতিগুলির প্রয়োজন:</string>
     <string name="permissions_receive_sms">• RECEIVE_SMS: নতুন বার্তা সনাক্ত করুন</string>
     <string name="permissions_send_sms">• SEND_SMS: SMS এর মাধ্যমে ফরওয়ার্ড করুন</string>
-    <string name="permissions_privacy_note">আপনার বার্তাগুলি স্থানীয়ভাবে প্রক্রিয়া করা হয় এবং শুধুমাত্র আপনার নিয়ম অনুযায়ী ফরওয়ার্ড করা হয়। কোনো ডেটা বাহ্যিক সার্ভারে পাঠানো হয় না।</string>
     <string name="action_grant_permissions">অনুমতি দিন</string>
 
     <!-- Add/Edit Rule Dialog -->

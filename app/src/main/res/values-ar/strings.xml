@@ -28,7 +28,6 @@
     <string name="permissions_message">لإعادة توجيه الرسائل النصية تلقائيًا، يحتاج هذا التطبيق إلى الأذونات التالية:</string>
     <string name="permissions_receive_sms">• RECEIVE_SMS: اكتشاف الرسائل الجديدة</string>
     <string name="permissions_send_sms">• SEND_SMS: إعادة التوجيه عبر الرسائل النصية</string>
-    <string name="permissions_privacy_note">تتم معالجة رسائلك محليًا ويتم إعادة توجيهها فقط وفقًا لقواعدك. لا يتم إرسال أي بيانات إلى خوادم خارجية.</string>
     <string name="action_grant_permissions">منح الأذونات</string>
 
     <!-- Add/Edit Rule Dialog -->
